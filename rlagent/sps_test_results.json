@@ -1,0 +1,126 @@
+{
+  "15": {
+    "speed_mph": 15,
+    "baseline_pass": 20.0,
+    "sps_pass": 20.0,
+    "delta": 0.0,
+    "baseline_causes": [
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_causes": [
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_avg_steps": 87.2
+  },
+  "20": {
+    "speed_mph": 20,
+    "baseline_pass": 0.0,
+    "sps_pass": 0.0,
+    "delta": 0.0,
+    "baseline_causes": [
+      "OUT_OF_LANE",
+      "COLLISION",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_causes": [
+      "OUT_OF_LANE",
+      "COLLISION",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_avg_steps": 64.0
+  },
+  "30": {
+    "speed_mph": 30,
+    "baseline_pass": 0.0,
+    "sps_pass": 0.0,
+    "delta": 0.0,
+    "baseline_causes": [
+      "OUT_OF_LANE",
+      "COLLISION",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_causes": [
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_avg_steps": 25.2
+  },
+  "40": {
+    "speed_mph": 40,
+    "baseline_pass": 0.0,
+    "sps_pass": 0.0,
+    "delta": 0.0,
+    "baseline_causes": [
+      "OUT_OF_LANE",
+      "COLLISION",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_causes": [
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_avg_steps": 17.0
+  },
+  "55": {
+    "speed_mph": 55,
+    "baseline_pass": 0.0,
+    "sps_pass": 0.0,
+    "delta": 0.0,
+    "baseline_causes": [
+      "OUT_OF_LANE",
+      "COLLISION",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_causes": [
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_avg_steps": 6.2
+  },
+  "75": {
+    "speed_mph": 75,
+    "baseline_pass": 0.0,
+    "sps_pass": 0.0,
+    "delta": 0.0,
+    "baseline_causes": [
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_causes": [
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE",
+      "OUT_OF_LANE"
+    ],
+    "sps_avg_steps": 2.6
+  }
+}

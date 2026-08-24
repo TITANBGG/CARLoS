@@ -1,2 +1,9 @@
-# Ignore virtual environment
-venv/
+*.zip
+models/
+checkpoints/
+*_tensorboard/
+*_training_result/
+*_testing_result/
+__pycache__/
+*.pyc
+.claude/

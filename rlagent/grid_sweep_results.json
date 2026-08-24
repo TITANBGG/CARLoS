@@ -1,0 +1,164 @@
+[
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 4,
+    "speed": 10.0,
+    "pass": false
+  },
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 4,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 4,
+    "speed": 75.0,
+    "pass": false
+  },
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 7,
+    "speed": 10.0,
+    "pass": false
+  },
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 7,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 7,
+    "speed": 75.0,
+    "pass": false
+  },
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 10,
+    "speed": 10.0,
+    "pass": true
+  },
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 10,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 10.0,
+    "num_obstacles": 10,
+    "speed": 75.0,
+    "pass": false
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 4,
+    "speed": 10.0,
+    "pass": true
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 4,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 4,
+    "speed": 75.0,
+    "pass": false
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 7,
+    "speed": 10.0,
+    "pass": false
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 7,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 7,
+    "speed": 75.0,
+    "pass": false
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 10,
+    "speed": 10.0,
+    "pass": true
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 10,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 12.0,
+    "num_obstacles": 10,
+    "speed": 75.0,
+    "pass": false
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 4,
+    "speed": 10.0,
+    "pass": true
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 4,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 4,
+    "speed": 75.0,
+    "pass": false
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 7,
+    "speed": 10.0,
+    "pass": false
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 7,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 7,
+    "speed": 75.0,
+    "pass": false
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 10,
+    "speed": 10.0,
+    "pass": false
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 10,
+    "speed": 42.5,
+    "pass": false
+  },
+  {
+    "lane_width": 14.0,
+    "num_obstacles": 10,
+    "speed": 75.0,
+    "pass": false
+  }
+]

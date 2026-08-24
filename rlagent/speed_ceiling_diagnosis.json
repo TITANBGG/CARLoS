@@ -1,0 +1,2550 @@
+[
+  {
+    "speed_mph_initial": 15,
+    "outcome": "FAIL",
+    "cause": "OUT_OF_LANE",
+    "n_steps": 95,
+    "trajectory": [
+      {
+        "step": 0,
+        "speed_mph": 15.0,
+        "min_sensor": 3.147,
+        "max_sensor": 26.449,
+        "mean_sensor": 12.614,
+        "steering": -0.0816,
+        "accel": 0.0354,
+        "reward": 1.5
+      },
+      {
+        "step": 1,
+        "speed_mph": 15.0,
+        "min_sensor": 2.634,
+        "max_sensor": 27.315,
+        "mean_sensor": 12.511,
+        "steering": -0.2998,
+        "accel": 0.079,
+        "reward": 1.5
+      },
+      {
+        "step": 2,
+        "speed_mph": 15.0,
+        "min_sensor": 2.169,
+        "max_sensor": 28.091,
+        "mean_sensor": 12.36,
+        "steering": -0.2034,
+        "accel": 0.1864,
+        "reward": 1.5
+      },
+      {
+        "step": 3,
+        "speed_mph": 15.0,
+        "min_sensor": 1.781,
+        "max_sensor": 29.344,
+        "mean_sensor": 12.315,
+        "steering": -0.3816,
+        "accel": 0.3259,
+        "reward": 1.5
+      },
+      {
+        "step": 4,
+        "speed_mph": 15.0,
+        "min_sensor": 1.461,
+        "max_sensor": 29.815,
+        "mean_sensor": 12.229,
+        "steering": -0.3766,
+        "accel": 0.4596,
+        "reward": 1.5
+      },
+      {
+        "step": 5,
+        "speed_mph": 15.0,
+        "min_sensor": 1.227,
+        "max_sensor": 30.392,
+        "mean_sensor": 12.21,
+        "steering": -0.5269,
+        "accel": 0.5413,
+        "reward": 1.5
+      },
+      {
+        "step": 6,
+        "speed_mph": 15.0,
+        "min_sensor": 1.056,
+        "max_sensor": 30.451,
+        "mean_sensor": 12.17,
+        "steering": -0.4824,
+        "accel": 0.5902,
+        "reward": 1.5
+      },
+      {
+        "step": 7,
+        "speed_mph": 15.0,
+        "min_sensor": 0.952,
+        "max_sensor": 30.811,
+        "mean_sensor": 12.22,
+        "steering": -0.5779,
+        "accel": 0.6172,
+        "reward": 1.5
+      },
+      {
+        "step": 8,
+        "speed_mph": 15.0,
+        "min_sensor": 0.885,
+        "max_sensor": 30.93,
+        "mean_sensor": 12.263,
+        "steering": -0.5433,
+        "accel": 0.6368,
+        "reward": 1.5
+      },
+      {
+        "step": 9,
+        "speed_mph": 15.0,
+        "min_sensor": 0.853,
+        "max_sensor": 31.279,
+        "mean_sensor": 12.365,
+        "steering": -0.5806,
+        "accel": 0.6484,
+        "reward": 1.5
+      },
+      {
+        "step": 10,
+        "speed_mph": 15.0,
+        "min_sensor": 0.838,
+        "max_sensor": 31.586,
+        "mean_sensor": 12.472,
+        "steering": -0.5377,
+        "accel": 0.6579,
+        "reward": 1.5
+      },
+      {
+        "step": 11,
+        "speed_mph": 15.0,
+        "min_sensor": 0.837,
+        "max_sensor": 32.069,
+        "mean_sensor": 12.615,
+        "steering": -0.5289,
+        "accel": 0.6641,
+        "reward": 1.5
+      },
+      {
+        "step": 12,
+        "speed_mph": 15.0,
+        "min_sensor": 0.841,
+        "max_sensor": 32.616,
+        "mean_sensor": 12.774,
+        "steering": -0.4861,
+        "accel": 0.6701,
+        "reward": 1.5
+      },
+      {
+        "step": 13,
+        "speed_mph": 15.0,
+        "min_sensor": 0.853,
+        "max_sensor": 33.322,
+        "mean_sensor": 12.961,
+        "steering": -0.4584,
+        "accel": 0.6754,
+        "reward": 1.5
+      },
+      {
+        "step": 14,
+        "speed_mph": 15.0,
+        "min_sensor": 0.869,
+        "max_sensor": 34.105,
+        "mean_sensor": 13.162,
+        "steering": -0.4137,
+        "accel": 0.6813,
+        "reward": 1.5
+      },
+      {
+        "step": 15,
+        "speed_mph": 15.0,
+        "min_sensor": 0.884,
+        "max_sensor": 34.993,
+        "mean_sensor": 13.38,
+        "steering": -0.3812,
+        "accel": 0.6874,
+        "reward": 1.5
+      },
+      {
+        "step": 16,
+        "speed_mph": 15.0,
+        "min_sensor": 0.899,
+        "max_sensor": 35.997,
+        "mean_sensor": 13.618,
+        "steering": -0.3551,
+        "accel": 0.6939,
+        "reward": 1.5
+      },
+      {
+        "step": 17,
+        "speed_mph": 15.0,
+        "min_sensor": 0.909,
+        "max_sensor": 36.992,
+        "mean_sensor": 13.858,
+        "steering": -0.3151,
+        "accel": 0.7,
+        "reward": 1.5
+      },
+      {
+        "step": 18,
+        "speed_mph": 15.01,
+        "min_sensor": 0.918,
+        "max_sensor": 38.14,
+        "mean_sensor": 14.119,
+        "steering": -0.2901,
+        "accel": 0.7067,
+        "reward": 1.5
+      },
+      {
+        "step": 19,
+        "speed_mph": 15.01,
+        "min_sensor": 0.924,
+        "max_sensor": 39.272,
+        "mean_sensor": 14.377,
+        "steering": -0.2475,
+        "accel": 0.712,
+        "reward": 1.5
+      },
+      {
+        "step": 20,
+        "speed_mph": 15.01,
+        "min_sensor": 0.931,
+        "max_sensor": 40.571,
+        "mean_sensor": 14.659,
+        "steering": -0.245,
+        "accel": 0.7169,
+        "reward": 1.5
+      },
+      {
+        "step": 21,
+        "speed_mph": 15.01,
+        "min_sensor": 0.943,
+        "max_sensor": 41.782,
+        "mean_sensor": 14.929,
+        "steering": -0.1827,
+        "accel": 0.7159,
+        "reward": 1.5
+      },
+      {
+        "step": 22,
+        "speed_mph": 15.01,
+        "min_sensor": 0.958,
+        "max_sensor": 43.227,
+        "mean_sensor": 15.224,
+        "steering": -0.2347,
+        "accel": 0.7147,
+        "reward": 1.5
+      },
+      {
+        "step": 23,
+        "speed_mph": 15.01,
+        "min_sensor": 0.963,
+        "max_sensor": 44.418,
+        "mean_sensor": 15.493,
+        "steering": -0.0902,
+        "accel": 0.6986,
+        "reward": 1.5
+      },
+      {
+        "step": 24,
+        "speed_mph": 15.01,
+        "min_sensor": 0.983,
+        "max_sensor": 46.185,
+        "mean_sensor": 15.814,
+        "steering": -0.2696,
+        "accel": 0.6908,
+        "reward": 1.5
+      },
+      {
+        "step": 25,
+        "speed_mph": 15.01,
+        "min_sensor": 0.978,
+        "max_sensor": 47.091,
+        "mean_sensor": 16.045,
+        "steering": 0.0496,
+        "accel": 0.6628,
+        "reward": 1.5
+      },
+      {
+        "step": 26,
+        "speed_mph": 15.01,
+        "min_sensor": 1.013,
+        "max_sensor": 49.534,
+        "mean_sensor": 16.434,
+        "steering": -0.3737,
+        "accel": 0.6545,
+        "reward": 1.5
+      },
+      {
+        "step": 27,
+        "speed_mph": 15.01,
+        "min_sensor": 1.0,
+        "max_sensor": 49.708,
+        "mean_sensor": 16.571,
+        "steering": 0.2046,
+        "accel": 0.625,
+        "reward": 1.5
+      },
+      {
+        "step": 28,
+        "speed_mph": 15.01,
+        "min_sensor": 1.046,
+        "max_sensor": 53.088,
+        "mean_sensor": 17.058,
+        "steering": -0.5148,
+        "accel": 0.6235,
+        "reward": 1.5
+      },
+      {
+        "step": 29,
+        "speed_mph": 15.01,
+        "min_sensor": 1.008,
+        "max_sensor": 52.192,
+        "mean_sensor": 17.053,
+        "steering": 0.4057,
+        "accel": 0.592,
+        "reward": 1.5
+      },
+      {
+        "step": 30,
+        "speed_mph": 15.01,
+        "min_sensor": 1.065,
+        "max_sensor": 56.928,
+        "mean_sensor": 17.696,
+        "steering": -0.7405,
+        "accel": 0.5928,
+        "reward": 1.5
+      },
+      {
+        "step": 31,
+        "speed_mph": 15.01,
+        "min_sensor": 0.991,
+        "max_sensor": 54.241,
+        "mean_sensor": 17.45,
+        "steering": 0.7129,
+        "accel": 0.5638,
+        "reward": 1.5
+      },
+      {
+        "step": 32,
+        "speed_mph": 15.01,
+        "min_sensor": 1.071,
+        "max_sensor": 61.327,
+        "mean_sensor": 18.389,
+        "steering": -1.0,
+        "accel": 0.5467,
+        "reward": 1.5
+      },
+      {
+        "step": 33,
+        "speed_mph": 15.01,
+        "min_sensor": 0.968,
+        "max_sensor": 56.29,
+        "mean_sensor": 17.807,
+        "steering": 0.9323,
+        "accel": 0.5475,
+        "reward": 1.5
+      },
+      {
+        "step": 34,
+        "speed_mph": 15.01,
+        "min_sensor": 1.063,
+        "max_sensor": 65.487,
+        "mean_sensor": 19.04,
+        "steering": -1.0,
+        "accel": 0.5063,
+        "reward": 1.5
+      },
+      {
+        "step": 35,
+        "speed_mph": 15.01,
+        "min_sensor": 0.974,
+        "max_sensor": 59.844,
+        "mean_sensor": 18.309,
+        "steering": 0.7725,
+        "accel": 0.5502,
+        "reward": 1.5
+      },
+      {
+        "step": 36,
+        "speed_mph": 15.01,
+        "min_sensor": 1.056,
+        "max_sensor": 68.414,
+        "mean_sensor": 19.499,
+        "steering": -1.0,
+        "accel": 0.4866,
+        "reward": 1.5
+      },
+      {
+        "step": 37,
+        "speed_mph": 15.01,
+        "min_sensor": 0.958,
+        "max_sensor": 61.921,
+        "mean_sensor": 18.618,
+        "steering": 0.877,
+        "accel": 0.5355,
+        "reward": 1.5
+      },
+      {
+        "step": 38,
+        "speed_mph": 15.01,
+        "min_sensor": 1.056,
+        "max_sensor": 72.021,
+        "mean_sensor": 20.056,
+        "steering": -1.0,
+        "accel": 0.4535,
+        "reward": 1.5
+      },
+      {
+        "step": 39,
+        "speed_mph": 15.01,
+        "min_sensor": 0.975,
+        "max_sensor": 64.792,
+        "mean_sensor": 19.021,
+        "steering": 0.7347,
+        "accel": 0.513,
+        "reward": 1.5
+      },
+      {
+        "step": 40,
+        "speed_mph": 15.01,
+        "min_sensor": 1.063,
+        "max_sensor": 74.279,
+        "mean_sensor": 20.405,
+        "steering": -1.0,
+        "accel": 0.4367,
+        "reward": 1.5
+      },
+      {
+        "step": 41,
+        "speed_mph": 15.01,
+        "min_sensor": 0.976,
+        "max_sensor": 65.978,
+        "mean_sensor": 19.195,
+        "steering": 0.7943,
+        "accel": 0.4973,
+        "reward": 1.5
+      },
+      {
+        "step": 42,
+        "speed_mph": 15.01,
+        "min_sensor": 1.071,
+        "max_sensor": 76.931,
+        "mean_sensor": 20.817,
+        "steering": -1.0,
+        "accel": 0.4109,
+        "reward": 1.5
+      },
+      {
+        "step": 43,
+        "speed_mph": 15.01,
+        "min_sensor": 0.991,
+        "max_sensor": 67.546,
+        "mean_sensor": 19.418,
+        "steering": 0.6949,
+        "accel": 0.4798,
+        "reward": 1.5
+      },
+      {
+        "step": 44,
+        "speed_mph": 15.01,
+        "min_sensor": 1.077,
+        "max_sensor": 78.224,
+        "mean_sensor": 21.019,
+        "steering": -1.0,
+        "accel": 0.3991,
+        "reward": 1.5
+      },
+      {
+        "step": 45,
+        "speed_mph": 15.01,
+        "min_sensor": 0.992,
+        "max_sensor": 67.541,
+        "mean_sensor": 19.419,
+        "steering": 0.7591,
+        "accel": 0.4741,
+        "reward": 1.5
+      },
+      {
+        "step": 46,
+        "speed_mph": 15.01,
+        "min_sensor": 1.089,
+        "max_sensor": 79.983,
+        "mean_sensor": 21.304,
+        "steering": -1.0,
+        "accel": 0.3786,
+        "reward": 1.5
+      },
+      {
+        "step": 47,
+        "speed_mph": 15.01,
+        "min_sensor": 1.015,
+        "max_sensor": 68.016,
+        "mean_sensor": 19.493,
+        "steering": 0.6792,
+        "accel": 0.464,
+        "reward": 1.5
+      },
+      {
+        "step": 48,
+        "speed_mph": 15.01,
+        "min_sensor": 1.107,
+        "max_sensor": 80.357,
+        "mean_sensor": 21.378,
+        "steering": -1.0,
+        "accel": 0.3719,
+        "reward": 1.5
+      },
+      {
+        "step": 49,
+        "speed_mph": 15.01,
+        "min_sensor": 1.029,
+        "max_sensor": 66.955,
+        "mean_sensor": 19.363,
+        "steering": 0.7459,
+        "accel": 0.4629,
+        "reward": 1.5
+      },
+      {
+        "step": 50,
+        "speed_mph": 15.02,
+        "min_sensor": 1.131,
+        "max_sensor": 81.278,
+        "mean_sensor": 21.555,
+        "steering": -1.0,
+        "accel": 0.356,
+        "reward": 1.5
+      },
+      {
+        "step": 51,
+        "speed_mph": 15.02,
+        "min_sensor": 1.061,
+        "max_sensor": 66.651,
+        "mean_sensor": 19.359,
+        "steering": 0.688,
+        "accel": 0.4532,
+        "reward": 1.5
+      },
+      {
+        "step": 52,
+        "speed_mph": 15.02,
+        "min_sensor": 1.161,
+        "max_sensor": 80.896,
+        "mean_sensor": 21.544,
+        "steering": -1.0,
+        "accel": 0.35,
+        "reward": 1.5
+      },
+      {
+        "step": 53,
+        "speed_mph": 15.02,
+        "min_sensor": 1.091,
+        "max_sensor": 65.2,
+        "mean_sensor": 19.228,
+        "steering": 0.7908,
+        "accel": 0.4538,
+        "reward": 1.5
+      },
+      {
+        "step": 54,
+        "speed_mph": 15.02,
+        "min_sensor": 1.214,
+        "max_sensor": 81.946,
+        "mean_sensor": 21.783,
+        "steering": -1.0,
+        "accel": 0.3264,
+        "reward": 1.5
+      },
+      {
+        "step": 55,
+        "speed_mph": 15.02,
+        "min_sensor": 1.158,
+        "max_sensor": 65.433,
+        "mean_sensor": 19.373,
+        "steering": 0.7568,
+        "accel": 0.4349,
+        "reward": 1.5
+      },
+      {
+        "step": 56,
+        "speed_mph": 15.02,
+        "min_sensor": 1.282,
+        "max_sensor": 82.102,
+        "mean_sensor": 21.9,
+        "steering": -1.0,
+        "accel": 0.3078,
+        "reward": 1.5
+      },
+      {
+        "step": 57,
+        "speed_mph": 15.02,
+        "min_sensor": 1.22,
+        "max_sensor": 65.05,
+        "mean_sensor": 19.475,
+        "steering": 0.8871,
+        "accel": 0.4227,
+        "reward": 1.5
+      },
+      {
+        "step": 58,
+        "speed_mph": 15.02,
+        "min_sensor": 1.361,
+        "max_sensor": 84.704,
+        "mean_sensor": 22.42,
+        "steering": -1.0,
+        "accel": 0.2711,
+        "reward": 1.5
+      },
+      {
+        "step": 59,
+        "speed_mph": 15.02,
+        "min_sensor": 1.308,
+        "max_sensor": 66.909,
+        "mean_sensor": 19.895,
+        "steering": 0.8054,
+        "accel": 0.3836,
+        "reward": 1.5
+      },
+      {
+        "step": 60,
+        "speed_mph": 15.02,
+        "min_sensor": 1.444,
+        "max_sensor": 85.438,
+        "mean_sensor": 22.652,
+        "steering": -1.0,
+        "accel": 0.2453,
+        "reward": 1.5
+      },
+      {
+        "step": 61,
+        "speed_mph": 15.02,
+        "min_sensor": 1.382,
+        "max_sensor": 67.364,
+        "mean_sensor": 20.152,
+        "steering": 0.9876,
+        "accel": 0.3646,
+        "reward": 1.5
+      },
+      {
+        "step": 62,
+        "speed_mph": 15.02,
+        "min_sensor": 1.539,
+        "max_sensor": 90.12,
+        "mean_sensor": 23.507,
+        "steering": -1.0,
+        "accel": 0.2026,
+        "reward": 1.5
+      },
+      {
+        "step": 63,
+        "speed_mph": 15.02,
+        "min_sensor": 1.487,
+        "max_sensor": 70.96,
+        "mean_sensor": 20.786,
+        "steering": 0.7984,
+        "accel": 0.3019,
+        "reward": 1.5
+      },
+      {
+        "step": 64,
+        "speed_mph": 15.02,
+        "min_sensor": 1.618,
+        "max_sensor": 90.336,
+        "mean_sensor": 23.649,
+        "steering": -1.0,
+        "accel": 0.178,
+        "reward": 1.5
+      },
+      {
+        "step": 65,
+        "speed_mph": 15.02,
+        "min_sensor": 1.54,
+        "max_sensor": 71.159,
+        "mean_sensor": 20.948,
+        "steering": 1.0,
+        "accel": 0.2997,
+        "reward": 1.5
+      },
+      {
+        "step": 66,
+        "speed_mph": 15.02,
+        "min_sensor": 1.678,
+        "max_sensor": 95.319,
+        "mean_sensor": 24.514,
+        "steering": -1.0,
+        "accel": 0.1501,
+        "reward": 1.5
+      },
+      {
+        "step": 67,
+        "speed_mph": 15.02,
+        "min_sensor": 1.6,
+        "max_sensor": 74.98,
+        "mean_sensor": 21.511,
+        "steering": 0.9459,
+        "accel": 0.2484,
+        "reward": 1.5
+      },
+      {
+        "step": 68,
+        "speed_mph": 15.02,
+        "min_sensor": 1.721,
+        "max_sensor": 98.908,
+        "mean_sensor": 25.122,
+        "steering": -0.8057,
+        "accel": 0.1216,
+        "reward": 1.5
+      },
+      {
+        "step": 69,
+        "speed_mph": 15.02,
+        "min_sensor": 1.661,
+        "max_sensor": 81.722,
+        "mean_sensor": 22.455,
+        "steering": 0.6197,
+        "accel": 0.1778,
+        "reward": 1.5
+      },
+      {
+        "step": 70,
+        "speed_mph": 15.02,
+        "min_sensor": 1.732,
+        "max_sensor": 98.869,
+        "mean_sensor": 25.093,
+        "steering": -0.3397,
+        "accel": 0.1175,
+        "reward": 1.5
+      },
+      {
+        "step": 71,
+        "speed_mph": 15.02,
+        "min_sensor": 1.72,
+        "max_sensor": 92.312,
+        "mean_sensor": 24.0,
+        "steering": 0.1522,
+        "accel": 0.1398,
+        "reward": 1.5
+      },
+      {
+        "step": 72,
+        "speed_mph": 15.02,
+        "min_sensor": 1.74,
+        "max_sensor": 98.431,
+        "mean_sensor": 24.916,
+        "steering": -0.0504,
+        "accel": 0.1124,
+        "reward": 1.5
+      },
+      {
+        "step": 73,
+        "speed_mph": 15.02,
+        "min_sensor": 1.743,
+        "max_sensor": 99.291,
+        "mean_sensor": 24.973,
+        "steering": -0.0181,
+        "accel": 0.0974,
+        "reward": 1.5
+      },
+      {
+        "step": 74,
+        "speed_mph": 15.02,
+        "min_sensor": 1.74,
+        "max_sensor": 100.997,
+        "mean_sensor": 25.154,
+        "steering": -0.055,
+        "accel": 0.0633,
+        "reward": 1.5
+      },
+      {
+        "step": 75,
+        "speed_mph": 15.02,
+        "min_sensor": 1.726,
+        "max_sensor": 101.693,
+        "mean_sensor": 25.155,
+        "steering": -0.0789,
+        "accel": 0.0347,
+        "reward": 1.5
+      },
+      {
+        "step": 76,
+        "speed_mph": 15.02,
+        "min_sensor": 1.697,
+        "max_sensor": 101.728,
+        "mean_sensor": 25.032,
+        "steering": -0.1129,
+        "accel": 0.013,
+        "reward": 1.5
+      },
+      {
+        "step": 77,
+        "speed_mph": 15.02,
+        "min_sensor": 1.65,
+        "max_sensor": 100.866,
+        "mean_sensor": 24.744,
+        "steering": -0.151,
+        "accel": 0.0052,
+        "reward": 1.5
+      },
+      {
+        "step": 78,
+        "speed_mph": 15.02,
+        "min_sensor": 1.581,
+        "max_sensor": 99.037,
+        "mean_sensor": 24.278,
+        "steering": -0.1912,
+        "accel": 0.0148,
+        "reward": 1.5
+      },
+      {
+        "step": 79,
+        "speed_mph": 15.02,
+        "min_sensor": 1.486,
+        "max_sensor": 96.261,
+        "mean_sensor": 23.636,
+        "steering": -0.2372,
+        "accel": 0.042,
+        "reward": 1.5
+      },
+      {
+        "step": 80,
+        "speed_mph": 15.02,
+        "min_sensor": 1.364,
+        "max_sensor": 92.448,
+        "mean_sensor": 22.799,
+        "steering": -0.2856,
+        "accel": 0.0858,
+        "reward": 1.5
+      },
+      {
+        "step": 81,
+        "speed_mph": 15.02,
+        "min_sensor": 1.214,
+        "max_sensor": 87.587,
+        "mean_sensor": 21.766,
+        "steering": -0.3363,
+        "accel": 0.1407,
+        "reward": 1.5
+      },
+      {
+        "step": 82,
+        "speed_mph": 15.02,
+        "min_sensor": 1.038,
+        "max_sensor": 81.645,
+        "mean_sensor": 20.528,
+        "steering": -0.4012,
+        "accel": 0.2025,
+        "reward": 1.5
+      },
+      {
+        "step": 83,
+        "speed_mph": 15.02,
+        "min_sensor": 0.844,
+        "max_sensor": 74.284,
+        "mean_sensor": 19.027,
+        "steering": -0.5013,
+        "accel": 0.2823,
+        "reward": 1.5
+      },
+      {
+        "step": 84,
+        "speed_mph": 15.02,
+        "min_sensor": 0.646,
+        "max_sensor": 64.818,
+        "mean_sensor": 17.154,
+        "steering": -0.6835,
+        "accel": 0.3999,
+        "reward": 1.5
+      },
+      {
+        "step": 85,
+        "speed_mph": 15.02,
+        "min_sensor": 0.48,
+        "max_sensor": 53.273,
+        "mean_sensor": 16.348,
+        "steering": -1.0,
+        "accel": 0.3134,
+        "reward": 1.5
+      },
+      {
+        "step": 86,
+        "speed_mph": 15.02,
+        "min_sensor": 0.499,
+        "max_sensor": 42.029,
+        "mean_sensor": 14.127,
+        "steering": -1.0,
+        "accel": 0.4159,
+        "reward": 1.5
+      },
+      {
+        "step": 87,
+        "speed_mph": 15.02,
+        "min_sensor": 1.507,
+        "max_sensor": 53.75,
+        "mean_sensor": 17.467,
+        "steering": -1.0,
+        "accel": 0.3466,
+        "reward": 1.5
+      },
+      {
+        "step": 88,
+        "speed_mph": 15.02,
+        "min_sensor": 2.994,
+        "max_sensor": 73.566,
+        "mean_sensor": 18.652,
+        "steering": -1.0,
+        "accel": 0.4021,
+        "reward": 1.5
+      },
+      {
+        "step": 89,
+        "speed_mph": 15.02,
+        "min_sensor": 4.577,
+        "max_sensor": 120.0,
+        "mean_sensor": 22.172,
+        "steering": -1.0,
+        "accel": 0.2058,
+        "reward": 1.5
+      },
+      {
+        "step": 90,
+        "speed_mph": 15.02,
+        "min_sensor": 6.008,
+        "max_sensor": 120.0,
+        "mean_sensor": 21.809,
+        "steering": -1.0,
+        "accel": 0.1966,
+        "reward": 1.5
+      },
+      {
+        "step": 91,
+        "speed_mph": 15.02,
+        "min_sensor": 4.539,
+        "max_sensor": 69.501,
+        "mean_sensor": 17.179,
+        "steering": -1.0,
+        "accel": 0.2085,
+        "reward": 1.5
+      },
+      {
+        "step": 92,
+        "speed_mph": 15.02,
+        "min_sensor": 3.173,
+        "max_sensor": 48.643,
+        "mean_sensor": 14.933,
+        "steering": -1.0,
+        "accel": 0.1139,
+        "reward": 1.5
+      },
+      {
+        "step": 93,
+        "speed_mph": 15.02,
+        "min_sensor": 1.924,
+        "max_sensor": 39.546,
+        "mean_sensor": 13.575,
+        "steering": -1.0,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 94,
+        "speed_mph": 15.02,
+        "min_sensor": 0.794,
+        "max_sensor": 34.135,
+        "mean_sensor": 12.279,
+        "steering": -1.0,
+        "accel": 0.0,
+        "reward": -4.5
+      }
+    ],
+    "summary": {
+      "final_speed_mph": 15.02,
+      "min_sensor_ever": 0.48,
+      "mean_min_sensor": 1.383,
+      "steps_until_min_sensor_below_10": 0,
+      "steps_until_min_sensor_below_5": 0,
+      "mean_steering": 0.6291,
+      "mean_accel": 0.393
+    }
+  },
+  {
+    "speed_mph_initial": 20,
+    "outcome": "FAIL",
+    "cause": "OUT_OF_LANE",
+    "n_steps": 71,
+    "trajectory": [
+      {
+        "step": 0,
+        "speed_mph": 20.0,
+        "min_sensor": 3.147,
+        "max_sensor": 26.449,
+        "mean_sensor": 12.614,
+        "steering": -0.0816,
+        "accel": 0.0354,
+        "reward": 1.5
+      },
+      {
+        "step": 1,
+        "speed_mph": 20.0,
+        "min_sensor": 2.493,
+        "max_sensor": 28.049,
+        "mean_sensor": 12.502,
+        "steering": -0.4273,
+        "accel": 0.0981,
+        "reward": 1.5
+      },
+      {
+        "step": 2,
+        "speed_mph": 20.0,
+        "min_sensor": 1.919,
+        "max_sensor": 28.95,
+        "mean_sensor": 12.324,
+        "steering": -0.3068,
+        "accel": 0.2733,
+        "reward": 1.5
+      },
+      {
+        "step": 3,
+        "speed_mph": 20.0,
+        "min_sensor": 1.486,
+        "max_sensor": 30.475,
+        "mean_sensor": 12.332,
+        "steering": -0.737,
+        "accel": 0.4532,
+        "reward": 1.5
+      },
+      {
+        "step": 4,
+        "speed_mph": 20.0,
+        "min_sensor": 1.17,
+        "max_sensor": 30.255,
+        "mean_sensor": 12.174,
+        "steering": -0.4446,
+        "accel": 0.5625,
+        "reward": 1.5
+      },
+      {
+        "step": 5,
+        "speed_mph": 20.0,
+        "min_sensor": 1.007,
+        "max_sensor": 31.427,
+        "mean_sensor": 12.328,
+        "steering": -0.9272,
+        "accel": 0.6029,
+        "reward": 1.5
+      },
+      {
+        "step": 6,
+        "speed_mph": 20.0,
+        "min_sensor": 0.885,
+        "max_sensor": 30.949,
+        "mean_sensor": 12.266,
+        "steering": -0.5516,
+        "accel": 0.6366,
+        "reward": 1.5
+      },
+      {
+        "step": 7,
+        "speed_mph": 20.0,
+        "min_sensor": 0.878,
+        "max_sensor": 32.001,
+        "mean_sensor": 12.503,
+        "steering": -0.9198,
+        "accel": 0.6426,
+        "reward": 1.5
+      },
+      {
+        "step": 8,
+        "speed_mph": 20.0,
+        "min_sensor": 0.846,
+        "max_sensor": 31.938,
+        "mean_sensor": 12.57,
+        "steering": -0.5626,
+        "accel": 0.6611,
+        "reward": 1.5
+      },
+      {
+        "step": 9,
+        "speed_mph": 20.0,
+        "min_sensor": 0.866,
+        "max_sensor": 33.113,
+        "mean_sensor": 12.854,
+        "steering": -0.793,
+        "accel": 0.6628,
+        "reward": 1.5
+      },
+      {
+        "step": 10,
+        "speed_mph": 20.0,
+        "min_sensor": 0.871,
+        "max_sensor": 33.588,
+        "mean_sensor": 13.03,
+        "steering": -0.4745,
+        "accel": 0.6754,
+        "reward": 1.5
+      },
+      {
+        "step": 11,
+        "speed_mph": 20.0,
+        "min_sensor": 0.903,
+        "max_sensor": 35.064,
+        "mean_sensor": 13.359,
+        "steering": -0.6322,
+        "accel": 0.6819,
+        "reward": 1.5
+      },
+      {
+        "step": 12,
+        "speed_mph": 20.0,
+        "min_sensor": 0.903,
+        "max_sensor": 35.992,
+        "mean_sensor": 13.618,
+        "steering": -0.3639,
+        "accel": 0.693,
+        "reward": 1.5
+      },
+      {
+        "step": 13,
+        "speed_mph": 20.0,
+        "min_sensor": 0.926,
+        "max_sensor": 37.692,
+        "mean_sensor": 13.981,
+        "steering": -0.5272,
+        "accel": 0.7049,
+        "reward": 1.5
+      },
+      {
+        "step": 14,
+        "speed_mph": 20.0,
+        "min_sensor": 0.918,
+        "max_sensor": 38.791,
+        "mean_sensor": 14.278,
+        "steering": -0.2036,
+        "accel": 0.7092,
+        "reward": 1.5
+      },
+      {
+        "step": 15,
+        "speed_mph": 20.0,
+        "min_sensor": 0.948,
+        "max_sensor": 40.98,
+        "mean_sensor": 14.702,
+        "steering": -0.5396,
+        "accel": 0.7248,
+        "reward": 1.5
+      },
+      {
+        "step": 16,
+        "speed_mph": 20.0,
+        "min_sensor": 0.925,
+        "max_sensor": 41.783,
+        "mean_sensor": 14.98,
+        "steering": 0.107,
+        "accel": 0.7013,
+        "reward": 1.5
+      },
+      {
+        "step": 17,
+        "speed_mph": 20.01,
+        "min_sensor": 0.997,
+        "max_sensor": 45.164,
+        "mean_sensor": 15.527,
+        "steering": -0.7945,
+        "accel": 0.7052,
+        "reward": 1.5
+      },
+      {
+        "step": 18,
+        "speed_mph": 20.01,
+        "min_sensor": 0.926,
+        "max_sensor": 44.526,
+        "mean_sensor": 15.661,
+        "steering": 0.6631,
+        "accel": 0.6409,
+        "reward": 1.5
+      },
+      {
+        "step": 19,
+        "speed_mph": 20.01,
+        "min_sensor": 1.077,
+        "max_sensor": 50.634,
+        "mean_sensor": 16.508,
+        "steering": -1.0,
+        "accel": 0.6163,
+        "reward": 1.5
+      },
+      {
+        "step": 20,
+        "speed_mph": 20.01,
+        "min_sensor": 1.011,
+        "max_sensor": 48.386,
+        "mean_sensor": 16.4,
+        "steering": 0.5401,
+        "accel": 0.5973,
+        "reward": 1.5
+      },
+      {
+        "step": 21,
+        "speed_mph": 20.01,
+        "min_sensor": 1.126,
+        "max_sensor": 54.304,
+        "mean_sensor": 17.219,
+        "steering": -1.0,
+        "accel": 0.5811,
+        "reward": 1.5
+      },
+      {
+        "step": 22,
+        "speed_mph": 20.01,
+        "min_sensor": 1.016,
+        "max_sensor": 51.264,
+        "mean_sensor": 16.995,
+        "steering": 0.8729,
+        "accel": 0.547,
+        "reward": 1.5
+      },
+      {
+        "step": 23,
+        "speed_mph": 20.01,
+        "min_sensor": 1.156,
+        "max_sensor": 59.716,
+        "mean_sensor": 18.122,
+        "steering": -1.0,
+        "accel": 0.511,
+        "reward": 1.5
+      },
+      {
+        "step": 24,
+        "speed_mph": 20.01,
+        "min_sensor": 1.057,
+        "max_sensor": 55.889,
+        "mean_sensor": 17.699,
+        "steering": 0.5637,
+        "accel": 0.551,
+        "reward": 1.5
+      },
+      {
+        "step": 25,
+        "speed_mph": 20.01,
+        "min_sensor": 1.131,
+        "max_sensor": 62.925,
+        "mean_sensor": 18.663,
+        "steering": -1.0,
+        "accel": 0.5053,
+        "reward": 1.5
+      },
+      {
+        "step": 26,
+        "speed_mph": 20.01,
+        "min_sensor": 0.978,
+        "max_sensor": 58.054,
+        "mean_sensor": 18.083,
+        "steering": 1.0,
+        "accel": 0.5352,
+        "reward": 1.5
+      },
+      {
+        "step": 27,
+        "speed_mph": 20.01,
+        "min_sensor": 1.108,
+        "max_sensor": 69.108,
+        "mean_sensor": 19.612,
+        "steering": -1.0,
+        "accel": 0.4487,
+        "reward": 1.5
+      },
+      {
+        "step": 28,
+        "speed_mph": 20.01,
+        "min_sensor": 1.011,
+        "max_sensor": 63.461,
+        "mean_sensor": 18.824,
+        "steering": 0.5813,
+        "accel": 0.518,
+        "reward": 1.5
+      },
+      {
+        "step": 29,
+        "speed_mph": 20.01,
+        "min_sensor": 1.101,
+        "max_sensor": 71.762,
+        "mean_sensor": 20.023,
+        "steering": -1.0,
+        "accel": 0.4426,
+        "reward": 1.5
+      },
+      {
+        "step": 30,
+        "speed_mph": 20.01,
+        "min_sensor": 0.972,
+        "max_sensor": 64.741,
+        "mean_sensor": 19.023,
+        "steering": 0.8773,
+        "accel": 0.5064,
+        "reward": 1.5
+      },
+      {
+        "step": 31,
+        "speed_mph": 20.01,
+        "min_sensor": 1.107,
+        "max_sensor": 76.804,
+        "mean_sensor": 20.808,
+        "steering": -1.0,
+        "accel": 0.3913,
+        "reward": 1.5
+      },
+      {
+        "step": 32,
+        "speed_mph": 20.01,
+        "min_sensor": 1.024,
+        "max_sensor": 68.698,
+        "mean_sensor": 19.581,
+        "steering": 0.4375,
+        "accel": 0.4668,
+        "reward": 1.5
+      },
+      {
+        "step": 33,
+        "speed_mph": 20.01,
+        "min_sensor": 1.105,
+        "max_sensor": 76.902,
+        "mean_sensor": 20.816,
+        "steering": -0.9589,
+        "accel": 0.4014,
+        "reward": 1.5
+      },
+      {
+        "step": 34,
+        "speed_mph": 20.01,
+        "min_sensor": 0.989,
+        "max_sensor": 67.3,
+        "mean_sensor": 19.386,
+        "steering": 0.7987,
+        "accel": 0.4759,
+        "reward": 1.5
+      },
+      {
+        "step": 35,
+        "speed_mph": 20.01,
+        "min_sensor": 1.127,
+        "max_sensor": 81.176,
+        "mean_sensor": 21.504,
+        "steering": -1.0,
+        "accel": 0.3516,
+        "reward": 1.5
+      },
+      {
+        "step": 36,
+        "speed_mph": 20.01,
+        "min_sensor": 1.053,
+        "max_sensor": 69.616,
+        "mean_sensor": 19.735,
+        "steering": 0.4127,
+        "accel": 0.4442,
+        "reward": 1.5
+      },
+      {
+        "step": 37,
+        "speed_mph": 20.01,
+        "min_sensor": 1.141,
+        "max_sensor": 79.005,
+        "mean_sensor": 21.186,
+        "steering": -0.9408,
+        "accel": 0.371,
+        "reward": 1.5
+      },
+      {
+        "step": 38,
+        "speed_mph": 20.01,
+        "min_sensor": 1.04,
+        "max_sensor": 66.413,
+        "mean_sensor": 19.316,
+        "steering": 0.7546,
+        "accel": 0.4614,
+        "reward": 1.5
+      },
+      {
+        "step": 39,
+        "speed_mph": 20.01,
+        "min_sensor": 1.189,
+        "max_sensor": 82.34,
+        "mean_sensor": 21.78,
+        "steering": -1.0,
+        "accel": 0.3257,
+        "reward": 1.5
+      },
+      {
+        "step": 40,
+        "speed_mph": 20.01,
+        "min_sensor": 1.128,
+        "max_sensor": 67.372,
+        "mean_sensor": 19.546,
+        "steering": 0.495,
+        "accel": 0.4245,
+        "reward": 1.5
+      },
+      {
+        "step": 41,
+        "speed_mph": 20.01,
+        "min_sensor": 1.25,
+        "max_sensor": 79.507,
+        "mean_sensor": 21.429,
+        "steering": -1.0,
+        "accel": 0.3306,
+        "reward": 1.5
+      },
+      {
+        "step": 42,
+        "speed_mph": 20.01,
+        "min_sensor": 1.154,
+        "max_sensor": 63.844,
+        "mean_sensor": 19.238,
+        "steering": 1.0,
+        "accel": 0.448,
+        "reward": 1.5
+      },
+      {
+        "step": 43,
+        "speed_mph": 20.01,
+        "min_sensor": 1.357,
+        "max_sensor": 86.084,
+        "mean_sensor": 22.606,
+        "steering": -1.0,
+        "accel": 0.2591,
+        "reward": 1.5
+      },
+      {
+        "step": 44,
+        "speed_mph": 20.01,
+        "min_sensor": 1.318,
+        "max_sensor": 68.907,
+        "mean_sensor": 20.123,
+        "steering": 0.483,
+        "accel": 0.3539,
+        "reward": 1.5
+      },
+      {
+        "step": 45,
+        "speed_mph": 20.01,
+        "min_sensor": 1.443,
+        "max_sensor": 81.588,
+        "mean_sensor": 22.055,
+        "steering": -1.0,
+        "accel": 0.2509,
+        "reward": 1.5
+      },
+      {
+        "step": 46,
+        "speed_mph": 20.01,
+        "min_sensor": 1.329,
+        "max_sensor": 65.201,
+        "mean_sensor": 19.938,
+        "steering": 1.0,
+        "accel": 0.3798,
+        "reward": 1.5
+      },
+      {
+        "step": 47,
+        "speed_mph": 20.01,
+        "min_sensor": 1.496,
+        "max_sensor": 88.225,
+        "mean_sensor": 23.241,
+        "steering": -1.0,
+        "accel": 0.2209,
+        "reward": 1.5
+      },
+      {
+        "step": 48,
+        "speed_mph": 20.01,
+        "min_sensor": 1.406,
+        "max_sensor": 70.304,
+        "mean_sensor": 20.792,
+        "steering": 1.0,
+        "accel": 0.348,
+        "reward": 1.5
+      },
+      {
+        "step": 49,
+        "speed_mph": 20.01,
+        "min_sensor": 1.592,
+        "max_sensor": 94.85,
+        "mean_sensor": 24.41,
+        "steering": -1.0,
+        "accel": 0.1766,
+        "reward": 1.5
+      },
+      {
+        "step": 50,
+        "speed_mph": 20.01,
+        "min_sensor": 1.506,
+        "max_sensor": 75.407,
+        "mean_sensor": 21.574,
+        "steering": 1.0,
+        "accel": 0.2753,
+        "reward": 1.5
+      },
+      {
+        "step": 51,
+        "speed_mph": 20.01,
+        "min_sensor": 1.687,
+        "max_sensor": 101.475,
+        "mean_sensor": 25.528,
+        "steering": -0.9288,
+        "accel": 0.1066,
+        "reward": 1.5
+      },
+      {
+        "step": 52,
+        "speed_mph": 20.01,
+        "min_sensor": 1.602,
+        "max_sensor": 81.967,
+        "mean_sensor": 22.478,
+        "steering": 0.7198,
+        "accel": 0.1961,
+        "reward": 1.5
+      },
+      {
+        "step": 53,
+        "speed_mph": 20.01,
+        "min_sensor": 1.709,
+        "max_sensor": 102.487,
+        "mean_sensor": 25.65,
+        "steering": -0.3897,
+        "accel": 0.0869,
+        "reward": 1.5
+      },
+      {
+        "step": 54,
+        "speed_mph": 20.01,
+        "min_sensor": 1.695,
+        "max_sensor": 95.111,
+        "mean_sensor": 24.376,
+        "steering": 0.1503,
+        "accel": 0.1393,
+        "reward": 1.5
+      },
+      {
+        "step": 55,
+        "speed_mph": 20.01,
+        "min_sensor": 1.719,
+        "max_sensor": 102.035,
+        "mean_sensor": 25.393,
+        "steering": -0.0898,
+        "accel": 0.0652,
+        "reward": 1.5
+      },
+      {
+        "step": 56,
+        "speed_mph": 20.01,
+        "min_sensor": 1.714,
+        "max_sensor": 102.495,
+        "mean_sensor": 25.33,
+        "steering": -0.0849,
+        "accel": 0.0337,
+        "reward": 1.5
+      },
+      {
+        "step": 57,
+        "speed_mph": 20.01,
+        "min_sensor": 1.687,
+        "max_sensor": 103.081,
+        "mean_sensor": 25.262,
+        "steering": -0.1475,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 58,
+        "speed_mph": 20.01,
+        "min_sensor": 1.629,
+        "max_sensor": 101.964,
+        "mean_sensor": 24.883,
+        "steering": -0.2088,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 59,
+        "speed_mph": 20.01,
+        "min_sensor": 1.531,
+        "max_sensor": 99.315,
+        "mean_sensor": 24.22,
+        "steering": -0.2804,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 60,
+        "speed_mph": 20.01,
+        "min_sensor": 1.389,
+        "max_sensor": 94.994,
+        "mean_sensor": 23.244,
+        "steering": -0.357,
+        "accel": 0.0391,
+        "reward": 1.5
+      },
+      {
+        "step": 61,
+        "speed_mph": 20.01,
+        "min_sensor": 1.201,
+        "max_sensor": 89.005,
+        "mean_sensor": 21.953,
+        "steering": -0.4396,
+        "accel": 0.1018,
+        "reward": 1.5
+      },
+      {
+        "step": 62,
+        "speed_mph": 20.01,
+        "min_sensor": 0.979,
+        "max_sensor": 81.213,
+        "mean_sensor": 20.321,
+        "steering": -0.5604,
+        "accel": 0.1802,
+        "reward": 1.5
+      },
+      {
+        "step": 63,
+        "speed_mph": 20.01,
+        "min_sensor": 0.754,
+        "max_sensor": 70.726,
+        "mean_sensor": 18.22,
+        "steering": -0.8561,
+        "accel": 0.2913,
+        "reward": 1.5
+      },
+      {
+        "step": 64,
+        "speed_mph": 20.01,
+        "min_sensor": 0.602,
+        "max_sensor": 55.235,
+        "mean_sensor": 16.56,
+        "steering": -1.0,
+        "accel": 0.2923,
+        "reward": 1.5
+      },
+      {
+        "step": 65,
+        "speed_mph": 20.01,
+        "min_sensor": 1.183,
+        "max_sensor": 43.875,
+        "mean_sensor": 17.534,
+        "steering": -1.0,
+        "accel": 0.2238,
+        "reward": 1.5
+      },
+      {
+        "step": 66,
+        "speed_mph": 20.01,
+        "min_sensor": 3.181,
+        "max_sensor": 41.827,
+        "mean_sensor": 16.963,
+        "steering": -1.0,
+        "accel": 0.1511,
+        "reward": 1.5
+      },
+      {
+        "step": 67,
+        "speed_mph": 20.01,
+        "min_sensor": 5.39,
+        "max_sensor": 48.494,
+        "mean_sensor": 17.03,
+        "steering": -1.0,
+        "accel": 0.0931,
+        "reward": 1.5
+      },
+      {
+        "step": 68,
+        "speed_mph": 20.01,
+        "min_sensor": 4.494,
+        "max_sensor": 77.982,
+        "mean_sensor": 18.904,
+        "steering": -1.0,
+        "accel": 0.1895,
+        "reward": 1.5
+      },
+      {
+        "step": 69,
+        "speed_mph": 20.01,
+        "min_sensor": 2.324,
+        "max_sensor": 120.0,
+        "mean_sensor": 21.611,
+        "steering": -1.0,
+        "accel": 0.1583,
+        "reward": 1.5
+      },
+      {
+        "step": 70,
+        "speed_mph": 20.01,
+        "min_sensor": 0.284,
+        "max_sensor": 120.0,
+        "mean_sensor": 20.543,
+        "steering": -1.0,
+        "accel": 0.0805,
+        "reward": -4.5
+      }
+    ],
+    "summary": {
+      "final_speed_mph": 20.01,
+      "min_sensor_ever": 0.284,
+      "mean_min_sensor": 1.37,
+      "steps_until_min_sensor_below_10": 0,
+      "steps_until_min_sensor_below_5": 0,
+      "mean_steering": 0.704,
+      "mean_accel": 0.3776
+    }
+  },
+  {
+    "speed_mph_initial": 30,
+    "outcome": "FAIL",
+    "cause": "OUT_OF_LANE",
+    "n_steps": 47,
+    "trajectory": [
+      {
+        "step": 0,
+        "speed_mph": 30.0,
+        "min_sensor": 3.147,
+        "max_sensor": 26.449,
+        "mean_sensor": 12.614,
+        "steering": -0.0816,
+        "accel": 0.0354,
+        "reward": 1.5
+      },
+      {
+        "step": 1,
+        "speed_mph": 30.0,
+        "min_sensor": 2.22,
+        "max_sensor": 29.515,
+        "mean_sensor": 12.542,
+        "steering": -0.8137,
+        "accel": 0.1629,
+        "reward": 1.5
+      },
+      {
+        "step": 2,
+        "speed_mph": 30.0,
+        "min_sensor": 1.472,
+        "max_sensor": 30.123,
+        "mean_sensor": 12.276,
+        "steering": -0.5423,
+        "accel": 0.456,
+        "reward": 1.5
+      },
+      {
+        "step": 3,
+        "speed_mph": 30.0,
+        "min_sensor": 1.131,
+        "max_sensor": 32.194,
+        "mean_sensor": 12.487,
+        "steering": -1.0,
+        "accel": 0.5657,
+        "reward": 1.5
+      },
+      {
+        "step": 4,
+        "speed_mph": 30.0,
+        "min_sensor": 1.032,
+        "max_sensor": 32.596,
+        "mean_sensor": 12.634,
+        "steering": -1.0,
+        "accel": 0.5899,
+        "reward": 1.5
+      },
+      {
+        "step": 5,
+        "speed_mph": 30.0,
+        "min_sensor": 1.102,
+        "max_sensor": 33.382,
+        "mean_sensor": 12.972,
+        "steering": -1.0,
+        "accel": 0.5765,
+        "reward": 1.5
+      },
+      {
+        "step": 6,
+        "speed_mph": 30.0,
+        "min_sensor": 1.251,
+        "max_sensor": 34.38,
+        "mean_sensor": 13.356,
+        "steering": -1.0,
+        "accel": 0.5465,
+        "reward": 1.5
+      },
+      {
+        "step": 7,
+        "speed_mph": 30.0,
+        "min_sensor": 1.41,
+        "max_sensor": 35.488,
+        "mean_sensor": 13.643,
+        "steering": -1.0,
+        "accel": 0.5286,
+        "reward": 1.5
+      },
+      {
+        "step": 8,
+        "speed_mph": 30.0,
+        "min_sensor": 1.511,
+        "max_sensor": 36.592,
+        "mean_sensor": 13.889,
+        "steering": -1.0,
+        "accel": 0.5397,
+        "reward": 1.5
+      },
+      {
+        "step": 9,
+        "speed_mph": 30.0,
+        "min_sensor": 1.492,
+        "max_sensor": 37.614,
+        "mean_sensor": 14.148,
+        "steering": -1.0,
+        "accel": 0.582,
+        "reward": 1.5
+      },
+      {
+        "step": 10,
+        "speed_mph": 30.0,
+        "min_sensor": 1.319,
+        "max_sensor": 38.411,
+        "mean_sensor": 14.47,
+        "steering": -0.0406,
+        "accel": 0.5883,
+        "reward": 1.5
+      },
+      {
+        "step": 11,
+        "speed_mph": 30.0,
+        "min_sensor": 1.32,
+        "max_sensor": 42.657,
+        "mean_sensor": 15.184,
+        "steering": -0.9103,
+        "accel": 0.6293,
+        "reward": 1.5
+      },
+      {
+        "step": 12,
+        "speed_mph": 30.0,
+        "min_sensor": 1.116,
+        "max_sensor": 43.001,
+        "mean_sensor": 15.521,
+        "steering": 0.8294,
+        "accel": 0.5886,
+        "reward": 1.5
+      },
+      {
+        "step": 13,
+        "speed_mph": 30.0,
+        "min_sensor": 1.336,
+        "max_sensor": 51.467,
+        "mean_sensor": 16.715,
+        "steering": -1.0,
+        "accel": 0.4944,
+        "reward": 1.5
+      },
+      {
+        "step": 14,
+        "speed_mph": 30.0,
+        "min_sensor": 1.264,
+        "max_sensor": 50.447,
+        "mean_sensor": 16.756,
+        "steering": -0.0754,
+        "accel": 0.5427,
+        "reward": 1.5
+      },
+      {
+        "step": 15,
+        "speed_mph": 30.0,
+        "min_sensor": 1.241,
+        "max_sensor": 54.374,
+        "mean_sensor": 17.381,
+        "steering": -0.3217,
+        "accel": 0.532,
+        "reward": 1.5
+      },
+      {
+        "step": 16,
+        "speed_mph": 30.0,
+        "min_sensor": 1.153,
+        "max_sensor": 56.626,
+        "mean_sensor": 17.781,
+        "steering": 0.1538,
+        "accel": 0.537,
+        "reward": 1.5
+      },
+      {
+        "step": 17,
+        "speed_mph": 30.0,
+        "min_sensor": 1.171,
+        "max_sensor": 62.15,
+        "mean_sensor": 18.575,
+        "steering": -0.6586,
+        "accel": 0.4959,
+        "reward": 1.5
+      },
+      {
+        "step": 18,
+        "speed_mph": 30.0,
+        "min_sensor": 1.004,
+        "max_sensor": 61.246,
+        "mean_sensor": 18.509,
+        "steering": 0.6814,
+        "accel": 0.535,
+        "reward": 1.5
+      },
+      {
+        "step": 19,
+        "speed_mph": 30.01,
+        "min_sensor": 1.16,
+        "max_sensor": 71.48,
+        "mean_sensor": 19.99,
+        "steering": -1.0,
+        "accel": 0.4116,
+        "reward": 1.5
+      },
+      {
+        "step": 20,
+        "speed_mph": 30.01,
+        "min_sensor": 1.019,
+        "max_sensor": 66.393,
+        "mean_sensor": 19.248,
+        "steering": 0.5148,
+        "accel": 0.4887,
+        "reward": 1.5
+      },
+      {
+        "step": 21,
+        "speed_mph": 30.01,
+        "min_sensor": 1.159,
+        "max_sensor": 76.183,
+        "mean_sensor": 20.715,
+        "steering": -1.0,
+        "accel": 0.3823,
+        "reward": 1.5
+      },
+      {
+        "step": 22,
+        "speed_mph": 30.01,
+        "min_sensor": 1.018,
+        "max_sensor": 68.949,
+        "mean_sensor": 19.619,
+        "steering": 0.4866,
+        "accel": 0.4636,
+        "reward": 1.5
+      },
+      {
+        "step": 23,
+        "speed_mph": 30.01,
+        "min_sensor": 1.17,
+        "max_sensor": 79.585,
+        "mean_sensor": 21.255,
+        "steering": -1.0,
+        "accel": 0.3517,
+        "reward": 1.5
+      },
+      {
+        "step": 24,
+        "speed_mph": 30.01,
+        "min_sensor": 1.054,
+        "max_sensor": 69.808,
+        "mean_sensor": 19.763,
+        "steering": 0.3849,
+        "accel": 0.4432,
+        "reward": 1.5
+      },
+      {
+        "step": 25,
+        "speed_mph": 30.01,
+        "min_sensor": 1.197,
+        "max_sensor": 80.214,
+        "mean_sensor": 21.395,
+        "steering": -1.0,
+        "accel": 0.3404,
+        "reward": 1.5
+      },
+      {
+        "step": 26,
+        "speed_mph": 30.01,
+        "min_sensor": 1.076,
+        "max_sensor": 67.78,
+        "mean_sensor": 19.547,
+        "steering": 0.5265,
+        "accel": 0.4399,
+        "reward": 1.5
+      },
+      {
+        "step": 27,
+        "speed_mph": 30.01,
+        "min_sensor": 1.279,
+        "max_sensor": 81.656,
+        "mean_sensor": 21.744,
+        "steering": -1.0,
+        "accel": 0.3039,
+        "reward": 1.5
+      },
+      {
+        "step": 28,
+        "speed_mph": 30.01,
+        "min_sensor": 1.198,
+        "max_sensor": 67.353,
+        "mean_sensor": 19.694,
+        "steering": 0.5376,
+        "accel": 0.4043,
+        "reward": 1.5
+      },
+      {
+        "step": 29,
+        "speed_mph": 30.01,
+        "min_sensor": 1.405,
+        "max_sensor": 82.21,
+        "mean_sensor": 22.026,
+        "steering": -1.0,
+        "accel": 0.2657,
+        "reward": 1.5
+      },
+      {
+        "step": 30,
+        "speed_mph": 30.01,
+        "min_sensor": 1.298,
+        "max_sensor": 67.068,
+        "mean_sensor": 20.007,
+        "steering": 0.9733,
+        "accel": 0.3913,
+        "reward": 1.5
+      },
+      {
+        "step": 31,
+        "speed_mph": 30.01,
+        "min_sensor": 1.611,
+        "max_sensor": 91.545,
+        "mean_sensor": 23.736,
+        "steering": -1.0,
+        "accel": 0.1722,
+        "reward": 1.5
+      },
+      {
+        "step": 32,
+        "speed_mph": 30.01,
+        "min_sensor": 1.56,
+        "max_sensor": 74.218,
+        "mean_sensor": 21.28,
+        "steering": 0.492,
+        "accel": 0.2376,
+        "reward": 1.5
+      },
+      {
+        "step": 33,
+        "speed_mph": 30.01,
+        "min_sensor": 1.728,
+        "max_sensor": 89.296,
+        "mean_sensor": 23.576,
+        "steering": -0.7789,
+        "accel": 0.1371,
+        "reward": 1.5
+      },
+      {
+        "step": 34,
+        "speed_mph": 30.01,
+        "min_sensor": 1.593,
+        "max_sensor": 76.721,
+        "mean_sensor": 21.749,
+        "steering": 0.9376,
+        "accel": 0.2359,
+        "reward": 1.5
+      },
+      {
+        "step": 35,
+        "speed_mph": 30.01,
+        "min_sensor": 1.799,
+        "max_sensor": 103.104,
+        "mean_sensor": 25.783,
+        "steering": -0.7429,
+        "accel": 0.0549,
+        "reward": 1.5
+      },
+      {
+        "step": 36,
+        "speed_mph": 30.01,
+        "min_sensor": 1.691,
+        "max_sensor": 88.684,
+        "mean_sensor": 23.351,
+        "steering": 0.4186,
+        "accel": 0.154,
+        "reward": 1.5
+      },
+      {
+        "step": 37,
+        "speed_mph": 30.01,
+        "min_sensor": 1.737,
+        "max_sensor": 103.76,
+        "mean_sensor": 25.627,
+        "steering": -0.1674,
+        "accel": 0.0244,
+        "reward": 1.5
+      },
+      {
+        "step": 38,
+        "speed_mph": 30.01,
+        "min_sensor": 1.705,
+        "max_sensor": 103.514,
+        "mean_sensor": 25.352,
+        "steering": -0.1746,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 39,
+        "speed_mph": 30.01,
+        "min_sensor": 1.62,
+        "max_sensor": 103.112,
+        "mean_sensor": 24.998,
+        "steering": -0.3211,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 40,
+        "speed_mph": 30.01,
+        "min_sensor": 1.454,
+        "max_sensor": 98.958,
+        "mean_sensor": 23.953,
+        "steering": -0.4734,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 41,
+        "speed_mph": 30.01,
+        "min_sensor": 1.205,
+        "max_sensor": 91.282,
+        "mean_sensor": 22.251,
+        "steering": -0.6525,
+        "accel": 0.034,
+        "reward": 1.5
+      },
+      {
+        "step": 42,
+        "speed_mph": 30.01,
+        "min_sensor": 0.935,
+        "max_sensor": 79.609,
+        "mean_sensor": 21.219,
+        "steering": -1.0,
+        "accel": 0.2329,
+        "reward": 1.5
+      },
+      {
+        "step": 43,
+        "speed_mph": 30.01,
+        "min_sensor": 0.968,
+        "max_sensor": 60.571,
+        "mean_sensor": 19.959,
+        "steering": -1.0,
+        "accel": 0.1159,
+        "reward": 1.5
+      },
+      {
+        "step": 44,
+        "speed_mph": 30.01,
+        "min_sensor": 3.331,
+        "max_sensor": 48.312,
+        "mean_sensor": 17.761,
+        "steering": -1.0,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 45,
+        "speed_mph": 30.01,
+        "min_sensor": 5.341,
+        "max_sensor": 42.485,
+        "mean_sensor": 16.44,
+        "steering": -1.0,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 46,
+        "speed_mph": 30.01,
+        "min_sensor": 1.652,
+        "max_sensor": 39.79,
+        "mean_sensor": 14.3,
+        "steering": -1.0,
+        "accel": 0.0,
+        "reward": -4.5
+      }
+    ],
+    "summary": {
+      "final_speed_mph": 30.01,
+      "min_sensor_ever": 0.935,
+      "mean_min_sensor": 1.503,
+      "steps_until_min_sensor_below_10": 0,
+      "steps_until_min_sensor_below_5": 0,
+      "mean_steering": 0.7168,
+      "mean_accel": 0.3322
+    }
+  },
+  {
+    "speed_mph_initial": 40,
+    "outcome": "FAIL",
+    "cause": "OUT_OF_LANE",
+    "n_steps": 35,
+    "trajectory": [
+      {
+        "step": 0,
+        "speed_mph": 40.0,
+        "min_sensor": 3.147,
+        "max_sensor": 26.449,
+        "mean_sensor": 12.614,
+        "steering": -0.0816,
+        "accel": 0.0354,
+        "reward": 1.5
+      },
+      {
+        "step": 1,
+        "speed_mph": 40.0,
+        "min_sensor": 2.015,
+        "max_sensor": 30.982,
+        "mean_sensor": 12.637,
+        "steering": -1.0,
+        "accel": 0.2602,
+        "reward": 1.5
+      },
+      {
+        "step": 2,
+        "speed_mph": 40.0,
+        "min_sensor": 1.321,
+        "max_sensor": 32.106,
+        "mean_sensor": 12.53,
+        "steering": -1.0,
+        "accel": 0.5185,
+        "reward": 1.5
+      },
+      {
+        "step": 3,
+        "speed_mph": 40.0,
+        "min_sensor": 1.223,
+        "max_sensor": 62.145,
+        "mean_sensor": 17.478,
+        "steering": -1.0,
+        "accel": 1.0,
+        "reward": 1.5
+      },
+      {
+        "step": 4,
+        "speed_mph": 40.0,
+        "min_sensor": 1.593,
+        "max_sensor": 67.524,
+        "mean_sensor": 18.308,
+        "steering": -1.0,
+        "accel": 1.0,
+        "reward": 1.5
+      },
+      {
+        "step": 5,
+        "speed_mph": 40.0,
+        "min_sensor": 2.214,
+        "max_sensor": 75.606,
+        "mean_sensor": 19.394,
+        "steering": -1.0,
+        "accel": 1.0,
+        "reward": 1.5
+      },
+      {
+        "step": 6,
+        "speed_mph": 40.0,
+        "min_sensor": 2.914,
+        "max_sensor": 86.106,
+        "mean_sensor": 20.656,
+        "steering": -1.0,
+        "accel": 1.0,
+        "reward": 1.5
+      },
+      {
+        "step": 7,
+        "speed_mph": 40.0,
+        "min_sensor": 3.581,
+        "max_sensor": 99.748,
+        "mean_sensor": 22.134,
+        "steering": -1.0,
+        "accel": 1.0,
+        "reward": 1.5
+      },
+      {
+        "step": 8,
+        "speed_mph": 40.0,
+        "min_sensor": 4.073,
+        "max_sensor": 120.0,
+        "mean_sensor": 24.117,
+        "steering": -1.0,
+        "accel": 1.0,
+        "reward": 1.5
+      },
+      {
+        "step": 9,
+        "speed_mph": 40.0,
+        "min_sensor": 4.334,
+        "max_sensor": 44.467,
+        "mean_sensor": 16.457,
+        "steering": -1.0,
+        "accel": 0.3874,
+        "reward": 1.5
+      },
+      {
+        "step": 10,
+        "speed_mph": 40.0,
+        "min_sensor": 4.321,
+        "max_sensor": 44.667,
+        "mean_sensor": 16.136,
+        "steering": -1.0,
+        "accel": 0.112,
+        "reward": 1.5
+      },
+      {
+        "step": 11,
+        "speed_mph": 40.0,
+        "min_sensor": 3.995,
+        "max_sensor": 43.879,
+        "mean_sensor": 16.03,
+        "steering": -1.0,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 12,
+        "speed_mph": 40.0,
+        "min_sensor": 3.323,
+        "max_sensor": 42.358,
+        "mean_sensor": 16.086,
+        "steering": -0.1483,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 13,
+        "speed_mph": 40.0,
+        "min_sensor": 2.683,
+        "max_sensor": 47.038,
+        "mean_sensor": 16.735,
+        "steering": 0.2314,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 14,
+        "speed_mph": 40.0,
+        "min_sensor": 2.252,
+        "max_sensor": 55.061,
+        "mean_sensor": 17.739,
+        "steering": -0.5184,
+        "accel": 0.0736,
+        "reward": 1.5
+      },
+      {
+        "step": 15,
+        "speed_mph": 40.0,
+        "min_sensor": 1.695,
+        "max_sensor": 55.513,
+        "mean_sensor": 17.826,
+        "steering": 0.844,
+        "accel": 0.3018,
+        "reward": 1.5
+      },
+      {
+        "step": 16,
+        "speed_mph": 40.0,
+        "min_sensor": 1.691,
+        "max_sensor": 70.987,
+        "mean_sensor": 19.985,
+        "steering": -1.0,
+        "accel": 0.1981,
+        "reward": 1.5
+      },
+      {
+        "step": 17,
+        "speed_mph": 40.0,
+        "min_sensor": 1.353,
+        "max_sensor": 64.137,
+        "mean_sensor": 18.951,
+        "steering": 0.4285,
+        "accel": 0.3595,
+        "reward": 1.5
+      },
+      {
+        "step": 18,
+        "speed_mph": 40.0,
+        "min_sensor": 1.413,
+        "max_sensor": 76.107,
+        "mean_sensor": 20.753,
+        "steering": -1.0,
+        "accel": 0.2845,
+        "reward": 1.5
+      },
+      {
+        "step": 19,
+        "speed_mph": 40.0,
+        "min_sensor": 1.178,
+        "max_sensor": 66.271,
+        "mean_sensor": 19.285,
+        "steering": 0.4876,
+        "accel": 0.4119,
+        "reward": 1.5
+      },
+      {
+        "step": 20,
+        "speed_mph": 40.0,
+        "min_sensor": 1.383,
+        "max_sensor": 80.489,
+        "mean_sensor": 21.539,
+        "steering": -1.0,
+        "accel": 0.2705,
+        "reward": 1.5
+      },
+      {
+        "step": 21,
+        "speed_mph": 40.01,
+        "min_sensor": 1.279,
+        "max_sensor": 68.036,
+        "mean_sensor": 19.754,
+        "steering": 0.181,
+        "accel": 0.3613,
+        "reward": 1.5
+      },
+      {
+        "step": 22,
+        "speed_mph": 40.01,
+        "min_sensor": 1.427,
+        "max_sensor": 77.362,
+        "mean_sensor": 21.292,
+        "steering": -0.9874,
+        "accel": 0.2645,
+        "reward": 1.5
+      },
+      {
+        "step": 23,
+        "speed_mph": 40.01,
+        "min_sensor": 1.198,
+        "max_sensor": 65.071,
+        "mean_sensor": 19.881,
+        "steering": 1.0,
+        "accel": 0.41,
+        "reward": 1.5
+      },
+      {
+        "step": 24,
+        "speed_mph": 40.01,
+        "min_sensor": 1.533,
+        "max_sensor": 90.889,
+        "mean_sensor": 23.698,
+        "steering": -1.0,
+        "accel": 0.2046,
+        "reward": 1.5
+      },
+      {
+        "step": 25,
+        "speed_mph": 40.01,
+        "min_sensor": 1.397,
+        "max_sensor": 75.269,
+        "mean_sensor": 21.551,
+        "steering": 1.0,
+        "accel": 0.3123,
+        "reward": 1.5
+      },
+      {
+        "step": 26,
+        "speed_mph": 40.01,
+        "min_sensor": 1.753,
+        "max_sensor": 104.126,
+        "mean_sensor": 25.96,
+        "steering": -1.0,
+        "accel": 0.0517,
+        "reward": 1.5
+      },
+      {
+        "step": 27,
+        "speed_mph": 40.01,
+        "min_sensor": 1.566,
+        "max_sensor": 85.455,
+        "mean_sensor": 22.871,
+        "steering": 0.6955,
+        "accel": 0.1921,
+        "reward": 1.5
+      },
+      {
+        "step": 28,
+        "speed_mph": 40.01,
+        "min_sensor": 1.707,
+        "max_sensor": 108.915,
+        "mean_sensor": 26.464,
+        "steering": -0.3404,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 29,
+        "speed_mph": 40.01,
+        "min_sensor": 1.658,
+        "max_sensor": 105.17,
+        "mean_sensor": 25.513,
+        "steering": -0.2594,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 30,
+        "speed_mph": 40.01,
+        "min_sensor": 1.521,
+        "max_sensor": 103.892,
+        "mean_sensor": 24.888,
+        "steering": -0.519,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 31,
+        "speed_mph": 40.01,
+        "min_sensor": 1.266,
+        "max_sensor": 96.111,
+        "mean_sensor": 23.079,
+        "steering": -0.8305,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 32,
+        "speed_mph": 40.01,
+        "min_sensor": 1.057,
+        "max_sensor": 81.116,
+        "mean_sensor": 21.14,
+        "steering": -1.0,
+        "accel": 0.1552,
+        "reward": 1.5
+      },
+      {
+        "step": 33,
+        "speed_mph": 40.01,
+        "min_sensor": 2.862,
+        "max_sensor": 62.821,
+        "mean_sensor": 19.947,
+        "steering": -1.0,
+        "accel": 0.0,
+        "reward": 1.5
+      },
+      {
+        "step": 34,
+        "speed_mph": 40.01,
+        "min_sensor": 4.572,
+        "max_sensor": 51.323,
+        "mean_sensor": 17.997,
+        "steering": -1.0,
+        "accel": 0.0,
+        "reward": -4.5
+      }
+    ],
+    "summary": {
+      "final_speed_mph": 40.01,
+      "min_sensor_ever": 1.057,
+      "mean_min_sensor": 2.186,
+      "steps_until_min_sensor_below_10": 0,
+      "steps_until_min_sensor_below_5": 0,
+      "mean_steering": 0.7872,
+      "mean_accel": 0.319
+    }
+  }
+]
