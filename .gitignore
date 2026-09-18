@@ -7,3 +7,8 @@ checkpoints/
 __pycache__/
 *.pyc
 .claude/
+.env
+.venv/
+pipeline_runs/
+poster/*.png
+poster/*.pdf
