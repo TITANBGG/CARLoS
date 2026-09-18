@@ -164,6 +164,11 @@ def format_history(history: List[Dict[str, Any]]) -> str:
             prev = history[i - 1] if i - 1 < len(history) else history[-2]
             delta = entry["speed_ceiling_mph"] - prev["speed_ceiling_mph"]
             lines.append(f"Delta from previous: {delta:+.1f} mph")
+            if delta < -2.0:
+                lines.append(f"*** WARNING: REGRESSION of {abs(delta):.1f} mph! "
+                             f"The curriculum was too aggressive and caused "
+                             f"catastrophic forgetting. Avoid repeating this "
+                             f"approach. ***")
 
         # Selection info
         n_screened = entry.get("n_candidates_screened")
@@ -202,18 +207,31 @@ SCENARIO SPACE:
 - Action space: steering [-1,1] and throttle/brake [-1,1].
 
 CURRICULUM DESIGN PRINCIPLES:
-1. Focus training on the BOUNDARY region where the agent transitions from \
+1. NEVER SACRIFICE EXISTING COMPETENCE. The agent must retain its current \
+pass rate at speeds it already handles. If the current ceiling is 48 mph, \
+the agent must still pass reliably at 30-45 mph after training. Catastrophic \
+forgetting is the primary risk — avoid it by dedicating substantial training \
+time (at least 30-40% of total budget) to the agent's existing competence range.
+2. Focus training on the BOUNDARY region where the agent transitions from \
 pass to fail. This is where learning signal is richest.
-2. Use OVERSAMPLING to concentrate episodes near discovered failure boundaries.
-3. Start each curriculum with a "warm-up" stage at speeds the agent already \
-handles, then progressively push into failure territory.
-4. Learning rate should decrease as you fine-tune near boundaries \
+3. Use OVERSAMPLING to concentrate episodes near discovered failure boundaries.
+4. Start each curriculum with a warm-up stage covering the FULL range of \
+speeds the agent currently passes (not just low speeds). This stage should \
+include the diversity of lane widths and obstacle counts where the agent \
+already succeeds. Allocate at least 500K-1M steps to this.
+5. Push into failure territory GRADUALLY — no more than 5-10 mph above the \
+current ceiling per stage. Jumping straight to 60+ mph from a 48 mph ceiling \
+produces noisy gradient signal and catastrophic forgetting.
+6. Learning rate should decrease as you fine-tune near boundaries \
 (1e-4 → 5e-5 → 3e-5 is a good progression).
-5. Entropy coefficient should be higher early (exploration) and lower late \
+7. Entropy coefficient should be higher early (exploration) and lower late \
 (exploitation): 0.02 → 0.01 → 0.005.
-6. Total budget: max 5M steps across all stages (usually 1-2M is enough).
-7. Longer episodes (600 steps) give the agent more time at high speeds.
-8. Speed reward coefficient controls the incentive to go fast vs survive.
+8. Total budget: max 5M steps across all stages. Distribute steps so that \
+at least 30% goes to rehearsal/warm-up in the existing pass region.
+9. Longer episodes (600 steps) give the agent more time at high speeds.
+10. Speed reward coefficient controls the incentive to go fast vs survive. \
+Keep it moderate (0.3-0.7). Values above 0.8 encourage reckless speed-seeking \
+that degrades obstacle avoidance.
 
 You must output ONLY valid JSON matching the CurriculumConfig schema. \
 No markdown, no code fences, just raw JSON."""
@@ -237,8 +255,10 @@ SEMBAS boundary scan results below.
 {hist_text}
 
 Based on this analysis, design a curriculum that will push the speed ceiling \
-higher. Focus training on the weakest regions. Output a CurriculumConfig JSON \
-with your reasoning, stages, speed_reward_coeff, and max_episode_steps."""
+higher while PRESERVING the agent's existing pass rate. The warm-up stage \
+must cover the full range of speeds the agent already passes. \
+Output a CurriculumConfig JSON with your reasoning, stages, \
+speed_reward_coeff (keep between 0.3-0.7), and max_episode_steps."""
 
 
 # ---------------------------------------------------------------------------
@@ -349,24 +369,30 @@ def generate_curriculum(
 
 STRATEGY_DIRECTIVES = {
     "aggressive": (
-        "Design an AGGRESSIVE curriculum that pushes hard into the failure "
-        "region. Prioritize training at speeds near and above the current "
-        "speed ceiling. Accept higher failure rates in exchange for faster "
-        "boundary expansion. Use heavy oversampling of the high-speed "
-        "failure zone."
+        "Design a BOUNDARY-PUSHING curriculum that focuses training time "
+        "on speeds within 5-10 mph of the current ceiling. After a solid "
+        "warm-up covering the full existing pass range (at least 1M steps), "
+        "push into the boundary zone with heavy oversampling. Do NOT skip "
+        "far beyond the ceiling — push incrementally (e.g. if ceiling is "
+        "48 mph, train at 43-53 mph, not 55-70 mph). The goal is to expand "
+        "the boundary upward WITHOUT losing competence below it."
     ),
     "conservative": (
-        "Design a CONSERVATIVE curriculum that consolidates near the "
-        "current boundary. Focus on solidifying performance at speeds "
-        "just below the ceiling before gently pushing higher. Use "
-        "moderate oversampling and ensure stable pass rates."
+        "Design a CONSOLIDATION curriculum that strengthens performance "
+        "across the existing pass region, especially at speeds within "
+        "5-15 mph below the ceiling where the boundary is noisiest. "
+        "Dedicate at least 50% of steps to rehearsal across the full "
+        "pass range, then gently push 3-5 mph above the current ceiling. "
+        "Prioritize pass rate stability over ceiling expansion."
     ),
     "exploratory": (
-        "Design an EXPLORATORY curriculum that tests unusual geometry/"
-        "speed combinations the agent hasn't seen much. Try extreme lane "
-        "widths at moderate speeds, or unusual obstacle counts. The goal "
-        "is to discover new weaknesses and broaden capability before "
-        "pushing the speed ceiling."
+        "Design a COVERAGE-BROADENING curriculum that trains on diverse "
+        "geometry/speed combinations the agent may be undertrained on. "
+        "Include a variety of lane widths (both narrow 10-11ft AND wide "
+        "13-14ft) at moderate speeds (20-45 mph) with varied obstacle "
+        "counts. After broadening coverage, consolidate with a stage near "
+        "the current boundary. The goal is to make the pass region more "
+        "robust before pushing the ceiling higher."
     ),
 }
 
@@ -403,9 +429,11 @@ STRATEGY DIRECTIVE: {directive}
 {hist_text}
 
 Based on this analysis and the {strategy.upper()} strategy directive, \
-design a curriculum that will push the speed ceiling higher. \
-Focus training on the weakest regions. Output a CurriculumConfig JSON \
-with your reasoning, stages, speed_reward_coeff, and max_episode_steps."""
+design a curriculum that will push the speed ceiling higher while \
+PRESERVING the agent's existing pass rate. The warm-up stage must cover \
+the full range of speeds the agent already passes, not just low speeds. \
+Output a CurriculumConfig JSON with your reasoning, stages, \
+speed_reward_coeff (keep between 0.3-0.7), and max_episode_steps."""
 
 
 def generate_candidates(
