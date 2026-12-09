@@ -34,6 +34,15 @@ class StageConfig(BaseModel):
                       description="Learning rate for this stage")
     ent_coef: float = Field(0.01, ge=0.0, le=0.5,
                             description="Entropy coefficient for this stage")
+    rehearsal_frac: float = Field(
+        0.3, ge=0.0, le=0.8,
+        description="Fraction of episodes sampling from the full scenario range "
+                    "to prevent catastrophic forgetting (0.3 = 30% rehearsal)")
+    progressive: bool = Field(
+        True,
+        description="If true, ramp difficulty from easy to hard over the stage's "
+                    "training steps instead of sampling the target distribution "
+                    "uniformly from the start")
 
     @field_validator("lanes")
     @classmethod

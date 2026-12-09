@@ -1,11 +1,14 @@
 """
-Generate poster figures from SEMBAS boundary scan data.
+Generate poster figures from pipeline run data.
 
-Produces:
-  1. boundary_evolution.pdf  — 3-panel showing boundary surface at 3 training stages
-  2. volume_metrics.pdf      — Pass/fail volume over iterations (bar chart)
-  3. speed_ceiling_track.pdf — Speed ceiling progression across experiments
-  4. architecture_diagram.pdf — Pipeline architecture (programmatic)
+Reads iteration scan data from pipeline_runs/ directories and produces
+figures showing boundary evolution, speed ceiling progression, and the
+multi-candidate selection process.
+
+Usage:
+    python poster/generate_figures.py                    # all available data
+    python poster/generate_figures.py --exph-only        # just ExpH
+    python poster/generate_figures.py --expk-only        # just ExpK
 """
 
 import json
@@ -15,15 +18,12 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib import cm
-from mpl_toolkits.mplot3d import Axes3D
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 import matplotlib.patches as mpatches
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.dirname(os.path.abspath(__file__))
 
-# Consistent styling
 plt.rcParams.update({
     "font.family": "sans-serif",
     "font.size": 14,
@@ -32,57 +32,89 @@ plt.rcParams.update({
     "figure.dpi": 300,
 })
 
-# Colors
 C_PASS = "#2ecc71"
 C_FAIL = "#e74c3c"
 C_BOUNDARY = "#f39c12"
 C_BG = "#fafafa"
-STRATEGY_COLORS = {"aggressive": "#e74c3c", "conservative": "#3498db", "exploratory": "#9b59b6"}
-
-
-def load_scan(name):
-    path = os.path.join(ROOT, f"{name}_boundary_scan.json")
-    with open(path) as f:
-        return json.load(f)
+ITER_COLORS = ["#3498db", "#e67e22", "#2ecc71", "#9b59b6", "#e74c3c", "#1abc9c"]
 
 
 def denorm(pt):
-    """Convert normalized [0,1]^3 to physical units."""
     return (
-        10.0 + pt[0] * 4.0,   # lane_width_ft
-        4.0 + pt[1] * 6.0,    # num_obstacles
-        10.0 + pt[2] * 65.0,  # speed_mph
+        10.0 + pt[0] * 4.0,
+        4.0 + pt[1] * 6.0,
+        10.0 + pt[2] * 65.0,
     )
 
 
-# =========================================================================
-# Figure 1: Boundary evolution — 3D scatter across training stages
-# =========================================================================
-def fig_boundary_evolution():
-    scans = [
-        ("ExpG (Baseline)", load_scan("expg")),
-        ("ExpH (Curriculum)", load_scan("exph")),
-        ("ExpK (Framestack)", load_scan("expk")),
-    ]
+def load_pipeline_scans(run_dir):
+    """Load all completed iteration scans from a pipeline run directory."""
+    scans = []
+    i = 0
+    while True:
+        iter_dir = os.path.join(run_dir, f"iteration_{i:03d}")
+        if not os.path.isdir(iter_dir):
+            break
+        for scan_path in [
+            os.path.join(iter_dir, "winner", "boundary_scan.json"),
+            os.path.join(iter_dir, "boundary_scan.json"),
+        ]:
+            if os.path.exists(scan_path):
+                with open(scan_path) as f:
+                    scan = json.load(f)
+                scan["_iteration"] = i
+                scan["_path"] = scan_path
+                scans.append(scan)
+                break
+        i += 1
+    return scans
 
-    fig, axes = plt.subplots(1, 3, figsize=(18, 5.5),
+
+def load_selection_data(run_dir):
+    """Load selection.json from each iteration that has one."""
+    selections = []
+    i = 0
+    while True:
+        iter_dir = os.path.join(run_dir, f"iteration_{i:03d}")
+        if not os.path.isdir(iter_dir):
+            break
+        sel_path = os.path.join(iter_dir, "selection.json")
+        if os.path.exists(sel_path):
+            with open(sel_path) as f:
+                sel = json.load(f)
+            sel["_iteration"] = i
+            selections.append(sel)
+        i += 1
+    return selections
+
+
+# =========================================================================
+# Figure 1: Boundary evolution across pipeline iterations
+# =========================================================================
+def fig_boundary_evolution(scans, label_prefix=""):
+    if len(scans) < 2:
+        print(f"  Skipping boundary_evolution ({label_prefix}): need >= 2 scans, have {len(scans)}")
+        return
+
+    n = min(len(scans), 4)
+    fig, axes = plt.subplots(1, n, figsize=(5.5 * n, 5.5),
                               subplot_kw={"projection": "3d"})
+    if n == 1:
+        axes = [axes]
     fig.patch.set_facecolor("white")
 
-    for ax, (label, scan) in zip(axes, scans):
-        boundary = [denorm(p) for p in scan["boundary_points_normalized"]]
-        passes = [denorm(p) for p in scan["pass_points_normalized"]]
-        fails = [denorm(p) for p in scan["fail_points_normalized"]]
+    for ax, scan in zip(axes, scans[:n]):
+        it = scan["_iteration"]
+        boundary = [denorm(p) for p in scan.get("boundary_points_normalized", [])]
+        passes = [denorm(p) for p in scan.get("pass_points_normalized", [])]
+        fails = [denorm(p) for p in scan.get("fail_points_normalized", [])]
 
-        # Plot pass/fail as small transparent dots
         if passes:
             px, py, pz = zip(*passes)
             ax.scatter(px, py, pz, c=C_PASS, alpha=0.15, s=12, label="Pass")
         if fails:
             fx, fy, fz = zip(*fails)
             ax.scatter(fx, fy, fz, c=C_FAIL, alpha=0.15, s=12, label="Fail")
-
-        # Boundary points as larger markers
         if boundary:
             bx, by, bz = zip(*boundary)
             ax.scatter(bx, by, bz, c=C_BOUNDARY, s=50, edgecolors="black",
@@ -94,13 +126,13 @@ def fig_boundary_evolution():
         ax.set_xlim(10, 14)
         ax.set_ylim(4, 10)
         ax.set_zlim(10, 75)
-        ax.set_title(f"{label}\nCeiling: {scan['speed_ceiling_mph']:.1f} mph | "
+        title = f"Iter {it}" if it > 0 else "Baseline"
+        ax.set_title(f"{title}\nCeiling: {scan['speed_ceiling_mph']:.1f} mph | "
                      f"Pass: {scan['pass_rate']:.0%}",
                      fontsize=12, fontweight="bold", pad=10)
         ax.view_init(elev=25, azim=135)
         ax.tick_params(labelsize=8)
 
-    # Shared legend
     handles = [
         mpatches.Patch(color=C_PASS, label="Pass region"),
         mpatches.Patch(color=C_FAIL, label="Fail region"),
@@ -110,122 +142,84 @@ def fig_boundary_evolution():
                frameon=True, bbox_to_anchor=(0.5, -0.02))
 
     plt.tight_layout(rect=[0, 0.05, 1, 1])
-    path = os.path.join(OUT, "boundary_evolution.pdf")
-    fig.savefig(path, bbox_inches="tight", facecolor="white")
-    fig.savefig(path.replace(".pdf", ".png"), bbox_inches="tight",
-                facecolor="white", dpi=200)
-    print(f"Saved {path}")
+    suffix = f"_{label_prefix}" if label_prefix else ""
+    path = os.path.join(OUT, f"boundary_evolution{suffix}.png")
+    fig.savefig(path, bbox_inches="tight", facecolor="white", dpi=200)
+    fig.savefig(path.replace(".png", ".pdf"), bbox_inches="tight", facecolor="white")
+    print(f"  Saved {path}")
     plt.close(fig)
 
 
 # =========================================================================
-# Figure 2: Pass/Fail volume metrics across experiments
+# Figure 2: Speed ceiling progression
 # =========================================================================
-def fig_volume_metrics():
-    experiments = [
-        ("ExpG", load_scan("expg")),
-        ("ExpH", load_scan("exph")),
-        ("ExpJ", load_scan("expj")),
-        ("ExpK", load_scan("expk")),
-    ]
-
-    labels = []
-    pass_counts = []
-    fail_counts = []
-    ceilings = []
-    pass_rates = []
-
-    for name, scan in experiments:
-        labels.append(name)
-        n_pass = len(scan["pass_points_normalized"])
-        n_fail = len(scan["fail_points_normalized"])
-        pass_counts.append(n_pass)
-        fail_counts.append(n_fail)
-        ceilings.append(scan["speed_ceiling_mph"])
-        pass_rates.append(scan["pass_rate"])
-
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+def fig_speed_ceiling(all_runs):
+    """Line chart of speed ceiling over iterations for all experiments."""
+    fig, ax = plt.subplots(figsize=(10, 5))
     fig.patch.set_facecolor("white")
+    ax.set_facecolor(C_BG)
 
-    x = np.arange(len(labels))
-    w = 0.35
+    for idx, (name, scans) in enumerate(all_runs.items()):
+        if not scans:
+            continue
+        iters = [s["_iteration"] for s in scans]
+        ceilings = [s["speed_ceiling_mph"] for s in scans]
+        color = ITER_COLORS[idx % len(ITER_COLORS)]
+        ax.plot(iters, ceilings, "o-", color=color, linewidth=2.5,
+                markersize=8, label=name)
+        for i, (it, c) in enumerate(zip(iters, ceilings)):
+            ax.annotate(f"{c:.1f}", (it, c), textcoords="offset points",
+                       xytext=(0, 10), ha="center", fontsize=9, color=color,
+                       fontweight="bold")
 
-    # Panel A: Pass vs Fail counts
-    bars1 = ax1.bar(x - w/2, pass_counts, w, color=C_PASS, label="Pass queries",
-                    edgecolor="white", linewidth=0.5)
-    bars2 = ax1.bar(x + w/2, fail_counts, w, color=C_FAIL, label="Fail queries",
-                    edgecolor="white", linewidth=0.5)
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(labels, fontweight="bold")
-    ax1.set_ylabel("Number of queries")
-    ax1.set_title("Pass/Fail Query Distribution", fontweight="bold")
-    ax1.legend(fontsize=11)
-    ax1.set_facecolor(C_BG)
-
-    # Panel B: Speed ceiling + pass rate
-    color_ceil = "#2c3e50"
-    color_rate = "#27ae60"
-    ax2.bar(x, ceilings, 0.6, color=color_ceil, alpha=0.8, label="Speed ceiling (mph)")
-    ax2.set_ylabel("Speed Ceiling (mph)", color=color_ceil)
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(labels, fontweight="bold")
-    ax2.set_title("Speed Ceiling & Pass Rate Progression", fontweight="bold")
-    ax2.set_facecolor(C_BG)
-    ax2.set_ylim(0, 65)
-
-    ax2b = ax2.twinx()
-    ax2b.plot(x, [r * 100 for r in pass_rates], "o-", color=color_rate,
-              linewidth=2.5, markersize=8, label="Pass rate (%)")
-    ax2b.set_ylabel("Pass Rate (%)", color=color_rate)
-    ax2b.set_ylim(0, 100)
-
-    # Combined legend
-    lines1, labels1 = ax2.get_legend_handles_labels()
-    lines2, labels2 = ax2b.get_legend_handles_labels()
-    ax2.legend(lines1 + lines2, labels1 + labels2, loc="upper left", fontsize=10)
+    ax.set_xlabel("Pipeline Iteration", fontweight="bold")
+    ax.set_ylabel("Speed Ceiling (mph)", fontweight="bold")
+    ax.set_title("Speed Ceiling Progression Across Pipeline Iterations",
+                 fontweight="bold", fontsize=16)
+    ax.legend(fontsize=12, loc="lower right")
+    ax.grid(True, alpha=0.3)
+    ax.set_ylim(bottom=0, top=75)
 
     plt.tight_layout()
-    path = os.path.join(OUT, "volume_metrics.pdf")
-    fig.savefig(path, bbox_inches="tight", facecolor="white")
-    fig.savefig(path.replace(".pdf", ".png"), bbox_inches="tight",
-                facecolor="white", dpi=200)
-    print(f"Saved {path}")
+    path = os.path.join(OUT, "speed_ceiling_track.png")
+    fig.savefig(path, bbox_inches="tight", facecolor="white", dpi=200)
+    fig.savefig(path.replace(".png", ".pdf"), bbox_inches="tight", facecolor="white")
+    print(f"  Saved {path}")
     plt.close(fig)
 
 
 # =========================================================================
-# Figure 3: Boundary speed heatmaps — fixed-speed slices
+# Figure 3: Speed-slice heatmaps showing boundary shift
 # =========================================================================
-def fig_boundary_heatmaps():
-    scans = [
-        ("ExpG (Baseline)", load_scan("expg")),
-        ("ExpH (Curriculum)", load_scan("exph")),
-        ("ExpK (Framestack)", load_scan("expk")),
-    ]
+def fig_speed_slices(scans, label_prefix=""):
+    if len(scans) < 2:
+        print(f"  Skipping speed_slices ({label_prefix}): need >= 2 scans")
+        return
 
-    speed_slices = [25, 35, 45]  # mph
-    speed_tol = 8  # mph tolerance for selecting nearby points
+    target_speeds = [25, 35, 45]
+    speed_tol = 8
+    n_scans = min(len(scans), 4)
 
-    fig, axes = plt.subplots(len(speed_slices), len(scans),
-                              figsize=(15, 13))
+    fig, axes = plt.subplots(len(target_speeds), n_scans,
+                              figsize=(4.5 * n_scans, 3.5 * len(target_speeds)))
     fig.patch.set_facecolor("white")
 
-    for col, (scan_label, scan) in enumerate(scans):
-        pass_pts = [denorm(p) for p in scan["pass_points_normalized"]]
-        fail_pts = [denorm(p) for p in scan["fail_points_normalized"]]
+    for col, scan in enumerate(scans[:n_scans]):
+        it = scan["_iteration"]
+        pass_pts = [denorm(p) for p in scan.get("pass_points_normalized", [])]
+        fail_pts = [denorm(p) for p in scan.get("fail_points_normalized", [])]
 
-        for row, target_speed in enumerate(speed_slices):
-            ax = axes[row, col]
+        for row, target_speed in enumerate(target_speeds):
+            ax = axes[row, col] if n_scans > 1 else axes[row]
 
-            # Filter points near this speed slice
             for pts, color, marker, label in [
                 (pass_pts, C_PASS, "o", "Pass"),
                 (fail_pts, C_FAIL, "x", "Fail"),
             ]:
-                nearby = [(lw, obs, spd) for lw, obs, spd in pts
+                nearby = [(lw, obs) for lw, obs, spd in pts
                           if abs(spd - target_speed) < speed_tol]
                 if nearby:
-                    lws, obss, _ = zip(*nearby)
+                    lws, obss = zip(*nearby)
                     ax.scatter(lws, obss, c=color, marker=marker,
                               s=40, alpha=0.6, label=label)
 
@@ -235,27 +229,85 @@ def fig_boundary_heatmaps():
             ax.grid(True, alpha=0.3)
 
             if row == 0:
-                ax.set_title(scan_label, fontweight="bold", fontsize=13)
+                title = f"Iter {it}" if it > 0 else "Baseline"
+                ax.set_title(f"{title} ({scan['speed_ceiling_mph']:.0f} mph)",
+                            fontweight="bold", fontsize=11)
             if col == 0:
                 ax.set_ylabel(f"~{target_speed} mph\nObstacles", fontweight="bold")
-            if row == len(speed_slices) - 1:
+            if row == len(target_speeds) - 1:
                 ax.set_xlabel("Lane Width (ft)")
             if row == 0 and col == 0:
-                ax.legend(fontsize=9, loc="upper right")
+                ax.legend(fontsize=8, loc="upper right")
 
-    fig.suptitle("Pass/Fail at Fixed Speed Slices — Failure Region Shrinking",
-                 fontsize=16, fontweight="bold", y=1.01)
+    fig.suptitle(f"Pass/Fail at Fixed Speed Slices — {label_prefix}",
+                 fontsize=14, fontweight="bold", y=1.01)
     plt.tight_layout()
-    path = os.path.join(OUT, "boundary_heatmaps.pdf")
-    fig.savefig(path, bbox_inches="tight", facecolor="white")
-    fig.savefig(path.replace(".pdf", ".png"), bbox_inches="tight",
-                facecolor="white", dpi=200)
-    print(f"Saved {path}")
+    suffix = f"_{label_prefix}" if label_prefix else ""
+    path = os.path.join(OUT, f"speed_slices{suffix}.png")
+    fig.savefig(path, bbox_inches="tight", facecolor="white", dpi=200)
+    fig.savefig(path.replace(".png", ".pdf"), bbox_inches="tight", facecolor="white")
+    print(f"  Saved {path}")
     plt.close(fig)
 
 
 # =========================================================================
-# Figure 4: Pipeline architecture diagram
+# Figure 4: Multi-candidate selection process
+# =========================================================================
+def fig_selection_process(selections, label_prefix=""):
+    if not selections:
+        print(f"  Skipping selection_process ({label_prefix}): no selection data")
+        return
+
+    n = min(len(selections), 4)
+    fig, axes = plt.subplots(1, n, figsize=(5 * n, 4))
+    if n == 1:
+        axes = [axes]
+    fig.patch.set_facecolor("white")
+
+    decision_colors = {"advance": "#2ecc71", "conditional": "#f39c12", "eliminate": "#e74c3c"}
+
+    for ax, sel in zip(axes, selections[:n]):
+        it = sel["_iteration"]
+        decisions = sel.get("decisions", [])
+        decisions.sort(key=lambda d: -d.get("speed_ceiling_mph", 0))
+
+        strategies = [d.get("strategy", f"c{d['candidate_idx']}") for d in decisions]
+        ceilings = [d.get("speed_ceiling_mph", 0) for d in decisions]
+        colors = [decision_colors.get(d["decision"], "#95a5a6") for d in decisions]
+
+        bars = ax.barh(range(len(strategies)), ceilings, color=colors,
+                       edgecolor="white", linewidth=1.5, height=0.6)
+        ax.set_yticks(range(len(strategies)))
+        ax.set_yticklabels(strategies, fontweight="bold")
+        ax.set_xlabel("Speed Ceiling (mph)")
+        ax.set_title(f"Iter {it} Screening", fontweight="bold")
+        ax.set_facecolor(C_BG)
+        ax.invert_yaxis()
+
+        for i, (bar, dec) in enumerate(zip(bars, decisions)):
+            label = dec["decision"].upper()
+            ax.text(bar.get_width() + 0.5, i, f"{label} ({bar.get_width():.1f})",
+                   va="center", fontsize=9, fontweight="bold",
+                   color=decision_colors.get(dec["decision"], "#95a5a6"))
+
+    handles = [mpatches.Patch(color=c, label=l.title())
+               for l, c in decision_colors.items()]
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=11,
+               bbox_to_anchor=(0.5, -0.05))
+
+    fig.suptitle(f"Candidate Screening — {label_prefix}",
+                 fontsize=14, fontweight="bold")
+    plt.tight_layout(rect=[0, 0.05, 1, 0.95])
+    suffix = f"_{label_prefix}" if label_prefix else ""
+    path = os.path.join(OUT, f"selection_process{suffix}.png")
+    fig.savefig(path, bbox_inches="tight", facecolor="white", dpi=200)
+    fig.savefig(path.replace(".png", ".pdf"), bbox_inches="tight", facecolor="white")
+    print(f"  Saved {path}")
+    plt.close(fig)
+
+
+# =========================================================================
+# Figure 5: Architecture diagram
 # =========================================================================
 def fig_architecture():
     fig, ax = plt.subplots(1, 1, figsize=(16, 6))
@@ -264,20 +316,19 @@ def fig_architecture():
     ax.set_ylim(0, 6)
     ax.axis("off")
 
-    box_style = dict(boxstyle="round,pad=0.4", linewidth=1.5)
     font_title = dict(fontsize=13, fontweight="bold", ha="center", va="center")
     font_sub = dict(fontsize=9, ha="center", va="center", color="#555")
 
-    # Main pipeline boxes
     boxes = [
-        (1.5, 3.5, "#3498db", "SEMBAS\nBoundary Scan", "Evaluate model\nin 3D scenario space"),
-        (5.0, 3.5, "#e67e22", "LLM Curriculum\nDesigner", "3 strategies:\naggr / cons / expl"),
+        (1.5, 3.5, "#3498db", "SEMBAS\nBoundary Scan", "Map pass/fail\nboundary in 3D"),
+        (5.0, 3.5, "#e67e22", "LLM Curriculum\nDesigner (K=3)", "3 strategies:\npush / consolidate / broaden"),
         (8.5, 3.5, "#9b59b6", "Screening\n(Short Train)", "100K steps each\n+ quick SEMBAS"),
         (11.5, 3.5, "#e74c3c", "Selection\nAdv/Cond/Elim", "Best advances\n2nd if close"),
         (14.5, 3.5, "#2ecc71", "Full Training\n+ Validation", "Winner gets\nfull budget"),
     ]
 
     for x, y, color, title, subtitle in boxes:
+        from matplotlib.patches import FancyBboxPatch
         rect = FancyBboxPatch((x - 1.2, y - 0.9), 2.4, 1.8,
                                boxstyle="round,pad=0.15",
                                facecolor=color, alpha=0.15,
@@ -286,14 +337,12 @@ def fig_architecture():
         ax.text(x, y + 0.2, title, color=color, **font_title)
         ax.text(x, y - 0.5, subtitle, **font_sub)
 
-    # Arrows
     arrow_style = dict(arrowstyle="-|>", color="#2c3e50", linewidth=2,
                        mutation_scale=15)
     for x1, x2 in [(2.7, 3.8), (6.2, 7.3), (9.7, 10.3), (12.7, 13.3)]:
         ax.annotate("", xy=(x2, 3.5), xytext=(x1, 3.5),
                     arrowprops=arrow_style)
 
-    # Feedback loop
     ax.annotate("", xy=(1.5, 2.3), xytext=(14.5, 2.3),
                 arrowprops=dict(arrowstyle="-|>", color="#7f8c8d",
                                linewidth=1.5, mutation_scale=12,
@@ -302,109 +351,107 @@ def fig_architecture():
     ax.text(8.0, 1.6, "Iterate until convergence", ha="center",
             fontsize=11, color="#7f8c8d", fontstyle="italic")
 
-    # Title
     ax.text(8.0, 5.5, "Multi-Candidate LLM-Guided Curriculum Pipeline",
             ha="center", fontsize=18, fontweight="bold", color="#2c3e50")
 
-    path = os.path.join(OUT, "architecture.pdf")
-    fig.savefig(path, bbox_inches="tight", facecolor="white")
-    fig.savefig(path.replace(".pdf", ".png"), bbox_inches="tight",
-                facecolor="white", dpi=200)
-    print(f"Saved {path}")
+    path = os.path.join(OUT, "architecture.png")
+    fig.savefig(path, bbox_inches="tight", facecolor="white", dpi=200)
+    fig.savefig(path.replace(".png", ".pdf"), bbox_inches="tight", facecolor="white")
+    print(f"  Saved {path}")
     plt.close(fig)
 
 
 # =========================================================================
-# Figure 5: Pass volume preservation analysis
+# Figure 6: Pass volume by speed bracket
 # =========================================================================
-def fig_pass_preservation():
-    """Show that pass volume doesn't shrink when failure region contracts."""
-    scans = [
-        ("ExpG", load_scan("expg")),
-        ("ExpH", load_scan("exph")),
-        ("ExpK", load_scan("expk")),
-    ]
+def fig_pass_by_speed(scans, label_prefix=""):
+    if len(scans) < 2:
+        print(f"  Skipping pass_by_speed ({label_prefix}): need >= 2 scans")
+        return
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+    brackets = [(10, 25), (25, 40), (40, 55), (55, 75)]
+    bracket_labels = [f"{lo}-{hi}" for lo, hi in brackets]
+
+    fig, ax = plt.subplots(figsize=(10, 5))
     fig.patch.set_facecolor("white")
+    ax.set_facecolor(C_BG)
 
-    labels = []
-    # Count passes at LOW speeds (< 30 mph) — should stay stable
-    low_speed_passes = []
-    # Count passes at HIGH speeds (>= 30 mph) — should increase
-    high_speed_passes = []
-    # Fail counts at high speed — should decrease
-    high_speed_fails = []
-    total_pass_rates = []
+    n = min(len(scans), 4)
+    width = 0.8 / n
+    x = np.arange(len(brackets))
 
-    for name, scan in scans:
-        labels.append(name)
-        pp = [denorm(p) for p in scan["pass_points_normalized"]]
-        fp = [denorm(p) for p in scan["fail_points_normalized"]]
+    for idx, scan in enumerate(scans[:n]):
+        it = scan["_iteration"]
+        pass_pts = [denorm(p) for p in scan.get("pass_points_normalized", [])]
+        counts = []
+        for lo, hi in brackets:
+            c = sum(1 for _, _, spd in pass_pts if lo <= spd < hi)
+            counts.append(c)
 
-        low_p = sum(1 for _, _, spd in pp if spd < 30)
-        high_p = sum(1 for _, _, spd in pp if spd >= 30)
-        high_f = sum(1 for _, _, spd in fp if spd >= 30)
+        label = f"Iter {it}" if it > 0 else "Baseline"
+        offset = (idx - n / 2 + 0.5) * width
+        ax.bar(x + offset, counts, width * 0.9,
+               color=ITER_COLORS[idx % len(ITER_COLORS)],
+               label=f"{label} ({scan['speed_ceiling_mph']:.0f} mph)",
+               edgecolor="white", linewidth=0.5)
 
-        low_speed_passes.append(low_p)
-        high_speed_passes.append(high_p)
-        high_speed_fails.append(high_f)
-        total_pass_rates.append(scan["pass_rate"])
-
-    x = np.arange(len(labels))
-
-    # Panel A: Stacked bar — low-speed passes preserved, high-speed passes grow
-    ax1.bar(x, low_speed_passes, 0.5, color="#27ae60", label="Pass (< 30 mph)",
-            edgecolor="white")
-    ax1.bar(x, high_speed_passes, 0.5, bottom=low_speed_passes,
-            color="#2ecc71", alpha=0.7, label="Pass (\u2265 30 mph)",
-            edgecolor="white")
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(labels, fontweight="bold")
-    ax1.set_ylabel("Number of passing scenarios")
-    ax1.set_title("Pass Region Preservation", fontweight="bold")
-    ax1.legend(fontsize=10)
-    ax1.set_facecolor(C_BG)
-
-    # Annotate: low-speed passes stable
-    for i, v in enumerate(low_speed_passes):
-        ax1.text(i, v / 2, str(v), ha="center", va="center",
-                fontweight="bold", color="white", fontsize=12)
-
-    # Panel B: High-speed fail count decreasing
-    bars = ax1b_bars = ax2.bar(x, high_speed_fails, 0.5, color=C_FAIL,
-                                alpha=0.8, label="Fail (\u2265 30 mph)",
-                                edgecolor="white")
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(labels, fontweight="bold")
-    ax2.set_ylabel("Number of failing scenarios (\u2265 30 mph)")
-    ax2.set_title("Failure Region Contraction at High Speed", fontweight="bold")
-    ax2.set_facecolor(C_BG)
-
-    for i, v in enumerate(high_speed_fails):
-        ax2.text(i, v + 1, str(v), ha="center", va="bottom",
-                fontweight="bold", fontsize=12)
-
-    if len(high_speed_fails) >= 2:
-        pct_reduction = (1 - high_speed_fails[-1] / high_speed_fails[0]) * 100
-        ax2.text(len(labels) - 1, high_speed_fails[-1] + 5,
-                f"{pct_reduction:+.0f}%", ha="center", color=C_FAIL,
-                fontsize=14, fontweight="bold")
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"{l} mph" for l in bracket_labels], fontweight="bold")
+    ax.set_ylabel("Number of passing scenarios")
+    ax.set_title(f"Pass Count by Speed Bracket — {label_prefix}",
+                 fontweight="bold", fontsize=14)
+    ax.legend(fontsize=10)
+    ax.grid(True, alpha=0.3, axis="y")
 
     plt.tight_layout()
-    path = os.path.join(OUT, "pass_preservation.pdf")
-    fig.savefig(path, bbox_inches="tight", facecolor="white")
-    fig.savefig(path.replace(".pdf", ".png"), bbox_inches="tight",
-                facecolor="white", dpi=200)
-    print(f"Saved {path}")
+    suffix = f"_{label_prefix}" if label_prefix else ""
+    path = os.path.join(OUT, f"pass_by_speed{suffix}.png")
+    fig.savefig(path, bbox_inches="tight", facecolor="white", dpi=200)
+    fig.savefig(path.replace(".png", ".pdf"), bbox_inches="tight", facecolor="white")
+    print(f"  Saved {path}")
     plt.close(fig)
 
 
+# =========================================================================
+# Main
+# =========================================================================
 if __name__ == "__main__":
-    print("Generating poster figures...")
-    fig_boundary_evolution()
-    fig_volume_metrics()
-    fig_boundary_heatmaps()
+    exph_dir = os.path.join(ROOT, "pipeline_runs", "exph_multi")
+    expk_dir = os.path.join(ROOT, "pipeline_runs", "expk_multi")
+
+    exph_scans = load_pipeline_scans(exph_dir) if os.path.isdir(exph_dir) else []
+    expk_scans = load_pipeline_scans(expk_dir) if os.path.isdir(expk_dir) else []
+
+    print(f"Found {len(exph_scans)} ExpH iterations, {len(expk_scans)} ExpK iterations")
+
+    skip_exph = "--expk-only" in sys.argv
+    skip_expk = "--exph-only" in sys.argv
+
+    if not skip_exph and exph_scans:
+        print("\n--- ExpH figures ---")
+        fig_boundary_evolution(exph_scans, "ExpH")
+        fig_speed_slices(exph_scans, "ExpH")
+        fig_selection_process(load_selection_data(exph_dir), "ExpH")
+        fig_pass_by_speed(exph_scans, "ExpH")
+
+    if not skip_expk and expk_scans:
+        print("\n--- ExpK figures ---")
+        fig_boundary_evolution(expk_scans, "ExpK")
+        fig_speed_slices(expk_scans, "ExpK")
+        fig_selection_process(load_selection_data(expk_dir), "ExpK")
+        fig_pass_by_speed(expk_scans, "ExpK")
+
+    # Combined figures
+    all_runs = {}
+    if not skip_exph and exph_scans:
+        all_runs["ExpH (standard)"] = exph_scans
+    if not skip_expk and expk_scans:
+        all_runs["ExpK (framestack)"] = expk_scans
+    if all_runs:
+        print("\n--- Combined figures ---")
+        fig_speed_ceiling(all_runs)
+
+    print("\n--- Architecture ---")
     fig_architecture()
-    fig_pass_preservation()
-    print("\nAll figures generated in", OUT)
+
+    print(f"\nDone. Figures saved in {OUT}")

@@ -99,6 +99,8 @@ def run_curriculum(
         print(f"  Speed: {stage.speed_range}  "
               f"oversample {stage.oversample_frac * 100:.0f}%"
               f" {stage.oversample_range}")
+        print(f"  Rehearsal: {stage.rehearsal_frac * 100:.0f}%  "
+              f"Progressive: {stage.progressive}")
         print(f"  LR: {stage.lr}  ent_coef: {stage.ent_coef}")
         print(f"{'=' * 50}")
 
@@ -111,6 +113,9 @@ def run_curriculum(
             max_episode_steps=config.max_episode_steps,
             speed_reward_coeff=config.speed_reward_coeff,
             frame_stack=frame_stack,
+            rehearsal_frac=stage.rehearsal_frac,
+            progressive=stage.progressive,
+            total_stage_steps=stage.steps,
         )
 
         if model is None:

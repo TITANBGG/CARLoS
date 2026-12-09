@@ -291,6 +291,7 @@ def _run_multi_candidate_iteration(
     screening_steps: int,
     api_key: str | None,
     mode: str = "standard",
+    max_curriculum_steps: int = 2_000_000,
 ) -> tuple[IterationResult, str]:
     """Run one multi-candidate iteration with screening and selection."""
     d = iter_dir(run_dir, iteration)
@@ -376,11 +377,19 @@ def _run_multi_candidate_iteration(
           f"{best_strategy})...")
     os.makedirs(winner_dir, exist_ok=True)
 
+    # Cap curriculum steps if needed
+    from pipeline.screening import _scale_curriculum_steps
+    train_config = best_cand.config
+    total_steps = sum(s.steps for s in train_config.stages)
+    if total_steps > max_curriculum_steps:
+        print(f"  Capping curriculum from {total_steps:,} to {max_curriculum_steps:,} steps")
+        train_config = _scale_curriculum_steps(train_config, max_curriculum_steps)
+
     # Copy winning curriculum to winner dir
     winner_curriculum_path = os.path.join(winner_dir, "curriculum.json")
     if not os.path.exists(winner_curriculum_path):
         with open(winner_curriculum_path, "w") as f:
-            json.dump(best_cand.config.model_dump(), f, indent=2)
+            json.dump(train_config.model_dump(), f, indent=2)
 
     # Full training
     frame_stack = (mode == "framestack")
@@ -389,7 +398,7 @@ def _run_multi_candidate_iteration(
         print("  Full training already complete, skipping...")
     else:
         run_curriculum(
-            config=best_cand.config,
+            config=train_config,
             checkpoint_path=train_from,
             output_dir=winner_dir,
             run_prefix=f"iter{iteration}_winner",
@@ -431,6 +440,7 @@ def run_pipeline(
     screening_steps: int = 100_000,
     api_key: str | None = None,
     mode: str = "standard",
+    max_curriculum_steps: int = 2_000_000,
 ) -> None:
     """
     Run the full LLM down-selection pipeline.
@@ -567,6 +577,7 @@ def run_pipeline(
                 screening_steps=screening_steps,
                 api_key=api_key,
                 mode=mode,
+                max_curriculum_steps=max_curriculum_steps,
             )
 
         history.append(result)
@@ -657,6 +668,10 @@ def main():
         "--mode", choices=["standard", "framestack"], default="standard",
         help="Observation mode: standard (13D) or framestack (52D)"
     )
+    parser.add_argument(
+        "--max-curriculum-steps", type=int, default=2_000_000,
+        help="Max total steps per full-training curriculum (default: 2000000)"
+    )
     args = parser.parse_args()
 
     run_pipeline(
@@ -668,6 +683,7 @@ def main():
         screening_steps=args.screening_steps,
         api_key=args.api_key,
         mode=args.mode,
+        max_curriculum_steps=args.max_curriculum_steps,
     )
 
 

@@ -185,7 +185,9 @@ def format_history(history: List[Dict[str, Any]]) -> str:
                 lines.append(
                     f"  {s['name']}: {s['steps']:,} steps  "
                     f"speed={s['speed_range']}  "
-                    f"oversample={s.get('oversample_frac', 0)*100:.0f}%"
+                    f"oversample={s.get('oversample_frac', 0)*100:.0f}%  "
+                    f"rehearsal={s.get('rehearsal_frac', 0.3)*100:.0f}%  "
+                    f"progressive={s.get('progressive', True)}"
                 )
 
     return "\n".join(lines)
@@ -208,17 +210,26 @@ SCENARIO SPACE:
 
 CURRICULUM DESIGN PRINCIPLES:
 1. NEVER SACRIFICE EXISTING COMPETENCE. The agent must retain its current \
-pass rate at speeds it already handles. If the current ceiling is 48 mph, \
-the agent must still pass reliably at 30-45 mph after training. Catastrophic \
-forgetting is the primary risk — avoid it by dedicating substantial training \
-time (at least 30-40% of total budget) to the agent's existing competence range.
+pass rate at speeds it already handles. Catastrophic forgetting is the \
+primary risk. The training system has built-in defenses you should use:
+  - rehearsal_frac (default 0.3): fraction of episodes that always sample \
+from the FULL scenario range (all lanes 10-14, all obstacles 4-10, all \
+speeds 10-75). This ensures the agent never stops practicing mastered skills. \
+Keep this at 0.25-0.40 for hard-focus stages, 0.20-0.30 for broadening stages.
+  - progressive (default true): ramps difficulty within each stage from \
+mostly-easy at the start to the target distribution at the end. This lets \
+the value function calibrate from familiar scenarios before being pushed \
+into hard ones. Leave this true unless you have a specific reason not to.
 2. Focus training on the BOUNDARY region where the agent transitions from \
 pass to fail. This is where learning signal is richest.
-3. Use OVERSAMPLING to concentrate episodes near discovered failure boundaries.
-4. Start each curriculum with a warm-up stage covering the FULL range of \
-speeds the agent currently passes (not just low speeds). This stage should \
-include the diversity of lane widths and obstacle counts where the agent \
-already succeeds. Allocate at least 500K-1M steps to this.
+3. Use OVERSAMPLING SPARINGLY to concentrate some episodes near discovered \
+failure boundaries. Keep oversample_frac at 0.10-0.20 — higher values \
+(0.3+) cause overfitting to the boundary zone. The progressive ramp \
+already shifts the distribution toward hard configs over time, so heavy \
+oversampling on top of that is counterproductive.
+4. Do NOT create a separate warm-up stage. The rehearsal_frac and \
+progressive features handle this automatically within each stage. \
+Instead, design stages that target specific boundary regions.
 5. Push into failure territory GRADUALLY — no more than 5-10 mph above the \
 current ceiling per stage. Jumping straight to 60+ mph from a 48 mph ceiling \
 produces noisy gradient signal and catastrophic forgetting.
@@ -226,8 +237,9 @@ produces noisy gradient signal and catastrophic forgetting.
 (1e-4 → 5e-5 → 3e-5 is a good progression).
 7. Entropy coefficient should be higher early (exploration) and lower late \
 (exploitation): 0.02 → 0.01 → 0.005.
-8. Total budget: max 5M steps across all stages. Distribute steps so that \
-at least 30% goes to rehearsal/warm-up in the existing pass region.
+8. Total budget: max 2M steps across all stages. Keep curricula compact — \
+2-3 stages, 2M total maximum. Fewer, focused stages produce better \
+results than many small ones.
 9. Longer episodes (600 steps) give the agent more time at high speeds.
 10. Speed reward coefficient controls the incentive to go fast vs survive. \
 Keep it moderate (0.3-0.7). Values above 0.8 encourage reckless speed-seeking \

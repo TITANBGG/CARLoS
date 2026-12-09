@@ -222,12 +222,30 @@ class FrameStackWrapper(gym.Wrapper):
 # CurriculumEnv — parameterised by stage config, resamples on reset
 # ---------------------------------------------------------------------------
 
+FULL_LANES = [10, 11, 12, 13, 14]
+FULL_OBSTACLES = [4, 5, 6, 7, 8, 9, 10]
+FULL_SPEED_RANGE = (10.0, 75.0)
+
+
 class CurriculumEnv(gym.Wrapper):
     """
     Full curriculum env: wraps CarlosGymEnv with the complete wrapper stack
     and resamples scenario difficulty on each reset.
 
-    Replaces ExpGEnv / ExpHEnv from the per-experiment scripts.
+    Supports three distribution-management features to prevent catastrophic
+    forgetting:
+
+    1. **Rehearsal mixing** (rehearsal_frac): a fraction of episodes always
+       sample from the full scenario range (all lanes, all obstacles, all
+       speeds) so the agent never stops practicing mastered skills.
+
+    2. **Progressive difficulty** (progressive): ramps the fraction of
+       hard/boundary episodes from 0% at the start of the stage to
+       (1 - rehearsal_frac) at the end, so the value function can
+       calibrate from easy configs before being pushed.
+
+    3. **Reduced oversampling**: oversample_frac controls how aggressively
+       the hard tier concentrates on the boundary speed range.
     """
 
     def __init__(
@@ -240,6 +258,9 @@ class CurriculumEnv(gym.Wrapper):
         max_episode_steps: int = 600,
         speed_reward_coeff: float = 0.5,
         frame_stack: bool = False,
+        rehearsal_frac: float = 0.3,
+        progressive: bool = True,
+        total_stage_steps: int = 0,
     ):
         self.lane_pool = list(lanes)
         self.obs_pool = list(obstacles)
@@ -249,6 +270,10 @@ class CurriculumEnv(gym.Wrapper):
         self._max_steps = max_episode_steps
         self._speed_reward_coeff = speed_reward_coeff
         self._frame_stack = frame_stack
+        self.rehearsal_frac = rehearsal_frac
+        self.progressive = progressive
+        self._total_stage_steps = max(total_stage_steps, 1)
+        self._steps_done = 0
 
         base = CarlosGymEnv(
             lane_width_ft=random.choice(self.lane_pool),
@@ -268,12 +293,45 @@ class CurriculumEnv(gym.Wrapper):
             env = FrameStackWrapper(env, n_stack=N_STACK)
         super().__init__(env)
 
+    def step(self, action):
+        result = self.env.step(action)
+        self._steps_done += 1
+        return result
+
     def _sample_speed(self) -> float:
         if self.oversample_frac > 0 and random.random() < self.oversample_frac:
             lo, hi = self.oversample_range
         else:
             lo, hi = self.speed_range
         return random.uniform(lo, hi)
+
+    def _sample_config(self) -> Tuple[int, int, float]:
+        """Three-tier sampling: rehearsal, moderate, hard."""
+        progress = min(self._steps_done / self._total_stage_steps, 1.0)
+        r = random.random()
+
+        # Tier 1: Rehearsal — full range, no oversampling
+        if r < self.rehearsal_frac:
+            lw = random.choice(FULL_LANES)
+            n_o = random.choice(FULL_OBSTACLES)
+            spd = random.uniform(*FULL_SPEED_RANGE)
+            return lw, n_o, spd
+
+        # Tier 2 vs 3: progressive ramp from moderate to hard
+        if self.progressive:
+            hard_prob = progress
+            if random.random() > hard_prob:
+                # Moderate: full geometry diversity, stage speed range, no oversample
+                lw = random.choice(FULL_LANES)
+                n_o = random.choice(FULL_OBSTACLES)
+                spd = random.uniform(*self.speed_range)
+                return lw, n_o, spd
+
+        # Tier 3: Hard — stage's focused distribution with oversampling
+        lw = random.choice(self.lane_pool)
+        n_o = random.choice(self.obs_pool)
+        spd = self._sample_speed()
+        return lw, n_o, spd
 
     def _get_base_env(self) -> CarlosGymEnv:
         env = self.env
@@ -282,8 +340,7 @@ class CurriculumEnv(gym.Wrapper):
         return env
 
     def reset(self, seed=None, options=None):
-        lw = random.choice(self.lane_pool)
-        n_o = random.choice(self.obs_pool)
+        lw, n_o, spd = self._sample_config()
         rw = random.choice(REWARD_POOL)
 
         base_env = self._get_base_env()
@@ -300,7 +357,6 @@ class CurriculumEnv(gym.Wrapper):
             np.random.seed(seed)
 
         base_env.current_step = 0
-        spd = self._sample_speed()
         base_env.sim.sim_random_reset(speed_range=[spd, spd + 0.01])
 
         obs_raw = base_env._get_observation()
