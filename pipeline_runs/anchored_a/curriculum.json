@@ -1,0 +1,31 @@
+{
+  "reasoning": "Fixed_b's exact proven curriculum + L2 weight anchoring (anchor_coef=0.5) + KL constraint (target_kl=0.01). The curriculum is identical to fixed_b which achieved +60 mph. The anchoring constrains parameter drift to prevent catastrophic forgetting while allowing targeted improvement. No rehearsal, no progressive ramp — just the direct approach with weight regularization.",
+  "stages": [
+    {
+      "name": "hard_focus",
+      "steps": 200000,
+      "lanes": [10, 11, 12],
+      "obstacles": [5, 6, 7, 8, 9, 10],
+      "speed_range": [10.0, 40.0],
+      "oversample_frac": 0.40,
+      "oversample_range": [20.0, 40.0],
+      "lr": 0.0001,
+      "ent_coef": 0.01
+    },
+    {
+      "name": "broaden",
+      "steps": 150000,
+      "lanes": [10, 11, 12, 13, 14],
+      "obstacles": [4, 5, 6, 7, 8, 9, 10],
+      "speed_range": [10.0, 50.0],
+      "oversample_frac": 0.30,
+      "oversample_range": [25.0, 50.0],
+      "lr": 0.00005,
+      "ent_coef": 0.01
+    }
+  ],
+  "speed_reward_coeff": 1.5,
+  "max_episode_steps": 600,
+  "anchor_coef": 0.5,
+  "target_kl": 0.01
+}

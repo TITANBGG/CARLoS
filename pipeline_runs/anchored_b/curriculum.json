@@ -1,0 +1,32 @@
+{
+  "reasoning": "Fine-grained checkpoint analysis: same curriculum as anchored_a (which achieved +82 mph, 27.1%) but saving every 10K steps. Each checkpoint evaluated on training layouts (seed=42) and validation layouts (seed=137) to build capability evolution curves for the paper.",
+  "stages": [
+    {
+      "name": "hard_focus",
+      "steps": 200000,
+      "lanes": [10, 11, 12],
+      "obstacles": [5, 6, 7, 8, 9, 10],
+      "speed_range": [10.0, 40.0],
+      "oversample_frac": 0.40,
+      "oversample_range": [20.0, 40.0],
+      "lr": 0.0001,
+      "ent_coef": 0.01
+    },
+    {
+      "name": "broaden",
+      "steps": 150000,
+      "lanes": [10, 11, 12, 13, 14],
+      "obstacles": [4, 5, 6, 7, 8, 9, 10],
+      "speed_range": [10.0, 50.0],
+      "oversample_frac": 0.30,
+      "oversample_range": [25.0, 50.0],
+      "lr": 0.00005,
+      "ent_coef": 0.01
+    }
+  ],
+  "speed_reward_coeff": 1.5,
+  "max_episode_steps": 600,
+  "anchor_coef": 0.5,
+  "target_kl": 0.01,
+  "save_freq": 10000
+}
