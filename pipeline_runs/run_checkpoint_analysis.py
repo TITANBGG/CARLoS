@@ -132,6 +132,7 @@ def eval_checkpoint(model_path, seed, seed_name):
     passed = 0
     total = 0
     max_speeds = {}
+    scenario_results = {}
 
     for lane in LANES:
         for obs in OBSTACLES:
@@ -144,6 +145,7 @@ def eval_checkpoint(model_path, seed, seed_name):
                     np.array([lane_n, obs_n, speed_n])
                 )
                 total += 1
+                scenario_results[f"{lane}_{obs}_{speed}"] = bool(result)
                 if result:
                     passed += 1
                     max_pass = speed
@@ -159,6 +161,10 @@ def eval_checkpoint(model_path, seed, seed_name):
         "mean_max_speed": float(mean_max),
         "ceiling": max(max_speeds.values()),
         "max_speeds": max_speeds,
+        # Per-scenario pass/fail, keyed "lane_obs_speed". Needed to find
+        # exactly which scenarios regressed between two checkpoints, since
+        # pass/fail is not always monotonic in speed.
+        "scenario_results": scenario_results,
     }
 
 
